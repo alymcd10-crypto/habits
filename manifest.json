@@ -1,0 +1,24 @@
+{
+  "name": "daily habits",
+  "short_name": "habits",
+  "description": "simple daily habit builder for your family",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#faf7f2",
+  "theme_color": "#faf7f2",
+  "icons": [
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExNSIgZmlsbD0iI2ZhZjdmMiIvPjxjaXJjbGUgY3g9IjI1NiIgY3k9IjI1NiIgcj0iMTMwIiBmaWxsPSJub25lIiBzdHJva2U9IiM3ZDhjNmUiIHN0cm9rZS13aWR0aD0iMjAiLz48cGF0aCBkPSJNMjAwIDI1NmwzNSAzNSA4MC04MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjN2Q4YzZlIiBzdHJva2Utd2lkdGg9IjIwIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4=",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxOTIgMTkyIj48cmVjdCB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgcng9IjQzIiBmaWxsPSIjZmFmN2YyIi8+PGNpcmNsZSBjeD0iOTYiIGN5PSI5NiIgcj0iNDkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzdkOGM2ZSIgc3Ryb2tlLXdpZHRoPSI4Ii8+PHBhdGggZD0iTTc1IDk2bDEzIDEzIDMwLTMwIiBmaWxsPSJub25lIiBzdHJva2U9IiM3ZDhjNmUiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9zdmc+",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

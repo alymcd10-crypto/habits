@@ -1,0 +1,176 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 780" font-family="Sora, sans-serif">
+  <defs>
+    <marker id="pin-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#5d6b50"/>
+    </marker>
+    <marker id="pin-arrow-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#c47a5a"/>
+    </marker>
+    <style>
+      .title { font-family: 'DM Serif Display', serif; font-size: 22px; fill: #3d3830; }
+      .subtitle { font-size: 12px; fill: #8a7f70; }
+      .lane-label { font-family: 'DM Serif Display', serif; font-size: 14px; fill: #3d3830; letter-spacing: 0.5px; }
+      .lane-sub { font-size: 10px; fill: #8a7f70; }
+      .step-text { font-size: 12px; fill: #3d3830; font-weight: 500; }
+      .step-sub { font-size: 10px; fill: #8a7f70; }
+      .edge-label { font-size: 11px; fill: #5d6b50; }
+      .edge-label-danger { font-size: 11px; fill: #c47a5a; font-weight: 500; }
+      .note-bg { fill: #fdf5ed; stroke: #c47a5a; }
+      .note-text { font-size: 11px; fill: #a3583d; }
+    </style>
+  </defs>
+
+  <!-- Title -->
+  <text x="550" y="35" text-anchor="middle" class="title">PIN verification flow</text>
+  <text x="550" y="55" text-anchor="middle" class="subtitle">parent taps name → PIN entry → SHA-256 compare → unlock or reject</text>
+
+  <!-- Swim lanes -->
+  <line x1="180" y1="90" x2="180" y2="680" stroke="#ece7e0" stroke-width="1"/>
+  <line x1="460" y1="90" x2="460" y2="680" stroke="#ece7e0" stroke-width="1"/>
+  <line x1="740" y1="90" x2="740" y2="680" stroke="#ece7e0" stroke-width="1"/>
+
+  <!-- Lane headers -->
+  <text x="90" y="82" text-anchor="middle" class="lane-label">user</text>
+  <text x="90" y="98" text-anchor="middle" class="lane-sub">parent interacting</text>
+
+  <text x="320" y="82" text-anchor="middle" class="lane-label">UI state</text>
+  <text x="320" y="98" text-anchor="middle" class="lane-sub">Dashboard component</text>
+
+  <text x="600" y="82" text-anchor="middle" class="lane-label">crypto</text>
+  <text x="600" y="98" text-anchor="middle" class="lane-sub">hashPin / verifyPin</text>
+
+  <text x="880" y="82" text-anchor="middle" class="lane-label">persistence</text>
+  <text x="880" y="98" text-anchor="middle" class="lane-sub">localStorage</text>
+
+  <!-- ─── STEP 1: TAP PARENT NAME ─── -->
+  <g transform="translate(20, 130)">
+    <rect x="0" y="0" width="160" height="56" rx="10" fill="#e8ede3" stroke="#7d8c6e" stroke-width="1.5"/>
+    <text x="80" y="22" text-anchor="middle" class="step-text">1. tap own name</text>
+    <text x="80" y="38" text-anchor="middle" class="step-sub">in Picker</text>
+    <text x="80" y="50" text-anchor="middle" class="step-sub">setWho(m.name)</text>
+  </g>
+  <path d="M 180 158 L 200 158" stroke="#5d6b50" stroke-width="1.5" fill="none" marker-end="url(#pin-arrow)"/>
+
+  <!-- ─── STEP 2: ROUTER RENDERS DASHBOARD ─── -->
+  <g transform="translate(200, 130)">
+    <rect x="0" y="0" width="240" height="56" rx="10" fill="#fff" stroke="#ece7e0" stroke-width="1.5"/>
+    <text x="120" y="22" text-anchor="middle" class="step-text">2. Router sees role==="parent"</text>
+    <text x="120" y="38" text-anchor="middle" class="step-sub">renders Dashboard</text>
+    <text x="120" y="50" text-anchor="middle" class="step-sub">unlocked=false initial state</text>
+  </g>
+
+  <!-- ─── STEP 3: PIN GATE RENDERS ─── -->
+  <g transform="translate(200, 210)">
+    <rect x="0" y="0" width="240" height="56" rx="10" fill="#fff" stroke="#ece7e0" stroke-width="1.5"/>
+    <text x="120" y="22" text-anchor="middle" class="step-text">3. PIN gate renders</text>
+    <text x="120" y="38" text-anchor="middle" class="step-sub">4-char password input</text>
+    <text x="120" y="50" text-anchor="middle" class="step-sub">autoFocus · ESC→exit</text>
+  </g>
+  <path d="M 320 186 L 320 210" stroke="#5d6b50" stroke-width="1.5" fill="none" marker-end="url(#pin-arrow)"/>
+
+  <!-- ─── STEP 4: USER ENTERS PIN ─── -->
+  <g transform="translate(20, 290)">
+    <rect x="0" y="0" width="160" height="56" rx="10" fill="#e8ede3" stroke="#7d8c6e" stroke-width="1.5"/>
+    <text x="80" y="22" text-anchor="middle" class="step-text">4. types 4 digits</text>
+    <text x="80" y="38" text-anchor="middle" class="step-sub">onChange sanitizes</text>
+    <text x="80" y="50" text-anchor="middle" class="step-sub">(digits only, ≤4)</text>
+  </g>
+  <path d="M 180 318 L 200 318" stroke="#5d6b50" stroke-width="1.5" fill="none" marker-end="url(#pin-arrow)"/>
+
+  <!-- ─── STEP 5: PIN INPUT STATE UPDATED ─── -->
+  <g transform="translate(200, 290)">
+    <rect x="0" y="0" width="240" height="56" rx="10" fill="#fff" stroke="#ece7e0" stroke-width="1.5"/>
+    <text x="120" y="22" text-anchor="middle" class="step-text">5. setPinInput(digits)</text>
+    <text x="120" y="38" text-anchor="middle" class="step-sub">effect fires when length===4</text>
+  </g>
+
+  <!-- ─── STEP 6: HASHPIN CALLED ─── -->
+  <g transform="translate(480, 290)">
+    <rect x="0" y="0" width="240" height="56" rx="10" fill="#fff" stroke="#ece7e0" stroke-width="1.5"/>
+    <text x="120" y="22" text-anchor="middle" class="step-text">6. verifyPin(input)</text>
+    <text x="120" y="38" text-anchor="middle" class="step-sub">encodes "dh-salt-v1:NNNN"</text>
+    <text x="120" y="50" text-anchor="middle" class="step-sub">crypto.subtle.digest</text>
+  </g>
+  <path d="M 440 318 L 480 318" stroke="#5d6b50" stroke-width="1.5" fill="none" marker-end="url(#pin-arrow)"/>
+
+  <!-- ─── STEP 7: LOAD STORED HASH ─── -->
+  <g transform="translate(760, 290)">
+    <rect x="0" y="0" width="240" height="56" rx="10" fill="#fff" stroke="#ece7e0" stroke-width="1.5"/>
+    <text x="120" y="22" text-anchor="middle" class="step-text">7. read pinHash</text>
+    <text x="120" y="38" text-anchor="middle" class="step-sub">(loaded on mount, in memory)</text>
+    <text x="120" y="50" text-anchor="middle" class="step-sub">KEYS.pin → hex string</text>
+  </g>
+  <path d="M 720 318 L 760 318" stroke="#5d6b50" stroke-width="1.5" fill="none" marker-end="url(#pin-arrow)"/>
+
+  <!-- ─── STEP 8: COMPARE ─── -->
+  <g transform="translate(480, 370)">
+    <rect x="0" y="0" width="240" height="56" rx="10" fill="#fff" stroke="#ece7e0" stroke-width="1.5"/>
+    <text x="120" y="22" text-anchor="middle" class="step-text">8. compare hashes</text>
+    <text x="120" y="38" text-anchor="middle" class="step-sub">computed === stored ?</text>
+  </g>
+  <path d="M 600 346 L 600 370" stroke="#5d6b50" stroke-width="1.5" fill="none" marker-end="url(#pin-arrow)"/>
+
+  <!-- ─── BRANCH: MATCH ─── -->
+  <g transform="translate(200, 450)">
+    <rect x="0" y="0" width="240" height="56" rx="10" fill="#e8ede3" stroke="#7d8c6e" stroke-width="1.5"/>
+    <text x="120" y="22" text-anchor="middle" class="step-text">9a. match → unlock</text>
+    <text x="120" y="38" text-anchor="middle" class="step-sub">setUnlocked(true)</text>
+    <text x="120" y="50" text-anchor="middle" class="step-sub">dashboard renders</text>
+  </g>
+
+  <!-- ─── BRANCH: MISMATCH ─── -->
+  <g transform="translate(480, 450)">
+    <rect x="0" y="0" width="240" height="56" rx="10" fill="#fceee8" stroke="#c47a5a" stroke-width="1.5"/>
+    <text x="120" y="22" text-anchor="middle" class="step-text">9b. mismatch → error</text>
+    <text x="120" y="38" text-anchor="middle" class="step-sub">setPinErr(true)</text>
+    <text x="120" y="50" text-anchor="middle" class="step-sub">show "wrong pin"</text>
+  </g>
+
+  <!-- Branch edges from compare -->
+  <path d="M 540 426 Q 450 460 340 450" stroke="#5d6b50" stroke-width="1.5" fill="none" marker-end="url(#pin-arrow)"/>
+  <text x="400" y="445" class="edge-label">yes</text>
+
+  <path d="M 640 426 Q 640 460 600 450" stroke="#c47a5a" stroke-width="1.5" fill="none" marker-end="url(#pin-arrow-danger)"/>
+  <text x="650" y="445" class="edge-label-danger">no</text>
+
+  <!-- ─── RETRY LOOP ─── -->
+  <path d="M 480 478 Q 380 550 80 346" stroke="#8a7f70" stroke-width="1" fill="none" stroke-dasharray="3,3" marker-end="url(#pin-arrow)"/>
+  <text x="240" y="560" class="step-sub" font-style="italic">retry — no rate limit (L-006)</text>
+
+  <!-- ─── DEVTOOLS BYPASS NOTE ─── -->
+  <g transform="translate(200, 570)">
+    <rect x="0" y="0" width="520" height="76" rx="10" class="note-bg" stroke-width="1.5"/>
+    <text x="260" y="22" text-anchor="middle" class="lane-label" style="fill:#a3583d">⚠ devtools bypass — acknowledged out of scope</text>
+    <text x="260" y="42" text-anchor="middle" class="note-text">a technical child can open devtools and run: setUnlocked(true)</text>
+    <text x="260" y="58" text-anchor="middle" class="note-text">client-side state is inherently inspectable — no fix exists at this layer</text>
+  </g>
+
+  <!-- ─── SECURITY NOTES ON THE RIGHT ─── -->
+  <g transform="translate(760, 370)">
+    <rect x="0" y="0" width="240" height="160" rx="10" fill="#faf7f2" stroke="#ece7e0" stroke-width="1.5"/>
+    <text x="120" y="22" text-anchor="middle" class="lane-label" style="fill:#5d6b50">security notes</text>
+    <text x="14" y="42" class="step-sub">· salt is versioned: "dh-salt-v1:"</text>
+    <text x="14" y="58" class="step-sub">· no bcrypt — PIN is friction, not</text>
+    <text x="14" y="72" class="step-sub">&#160;&#160;secret (see ADR-004)</text>
+    <text x="14" y="92" class="step-sub">· no rate limit — meaningless</text>
+    <text x="14" y="106" class="step-sub">&#160;&#160;given devtools bypass</text>
+    <text x="14" y="126" class="step-sub">· fallback: plain:NNNN if</text>
+    <text x="14" y="140" class="step-sub">&#160;&#160;crypto.subtle unavailable</text>
+    <text x="14" y="154" class="step-sub">&#160;&#160;(logs console.warn)</text>
+  </g>
+
+  <!-- ─── EXIT ─── -->
+  <g transform="translate(20, 680)">
+    <rect x="0" y="0" width="160" height="56" rx="10" fill="#fff" stroke="#ece7e0" stroke-width="1.5" stroke-dasharray="3,3"/>
+    <text x="80" y="22" text-anchor="middle" class="step-text">press ESC</text>
+    <text x="80" y="38" text-anchor="middle" class="step-sub">or tap back</text>
+    <text x="80" y="50" text-anchor="middle" class="step-sub">→ setWho(null) → Picker</text>
+  </g>
+  <path d="M 180 708 L 200 708" stroke="#8a7f70" stroke-width="1" fill="none" stroke-dasharray="3,3" marker-end="url(#pin-arrow)"/>
+  <g transform="translate(200, 680)">
+    <rect x="0" y="0" width="240" height="56" rx="10" fill="#fff" stroke="#ece7e0" stroke-width="1.5" stroke-dasharray="3,3"/>
+    <text x="120" y="22" text-anchor="middle" class="step-text">exit without unlock</text>
+    <text x="120" y="38" text-anchor="middle" class="step-sub">pinInput cleared</text>
+    <text x="120" y="50" text-anchor="middle" class="step-sub">unlocked stays false</text>
+  </g>
+</svg>

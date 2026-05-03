@@ -1,0 +1,25 @@
+{
+  "rules": {
+    "families": {
+      "$familyId": {
+        ".read": true,
+        ".write": true,
+        ".validate": "$familyId.length > 0 && $familyId.length < 100",
+        "meta": {
+          ".validate": "newData.hasChildren(['members'])",
+          "members": { ".validate": "newData.isString() || newData.hasChildren()" },
+          "pin": { ".validate": "newData.isString() && newData.val().length <= 4" },
+          "version": { ".validate": "newData.isNumber()" }
+        },
+        "checks": {
+          "$personKey": {
+            "$date": {
+              ".validate": "$date.matches(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/)",
+              "$habitId": { ".validate": "newData.isBoolean()" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

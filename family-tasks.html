@@ -1,0 +1,1699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#faf7f2" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="daily habits" />
+<link rel="manifest" href="manifest.json" />
+<title>daily habits</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Sora:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<!-- Preload the most-used font files directly so they're available before CSS parses -->
+<link rel="preload" as="font" type="font/woff2" crossorigin
+      href="https://fonts.gstatic.com/s/dmserifdisplay/v15/-nFnOHM81r4j6k0gjAW3mujVU2B2G_Vx1VM.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin
+      href="https://fonts.gstatic.com/s/sora/v12/xMQOuFFYT72X5wkB_18qmnndmSdSnn-KIwNhBti0.woff2" />
+<style>
+  :root {
+    --bg: #faf7f2;
+    --card: #ffffff;
+    --border: #ece7e0;
+    --border-light: #f4f0ea;
+    --text: #3d3830;
+    /* Informational text — all AA-compliant (≥4.5:1) on card and bg */
+    --text-mid: #7a7063;           /* 4.86 on card · 4.54 on bg */
+    --text-soft: #787165;          /* 4.83 on card · 4.52 on bg */
+    /* Decorative only — used for X buttons, placeholder icons, etc. */
+    --text-faint-decor: #d4cdc2;
+    /* Accent family */
+    --accent: #5d6b50;             /* 5.70 on card · informational text */
+    --accent-soft: #e8ede3;
+    --accent-dark: #4a5640;        /* 7.36 on card · headings */
+    --accent-decor: #7d8c6e;       /* original soft accent — non-text only */
+    /* Warm — streak indicators, informational */
+    --warm: #816a33;               /* 5.19 on card · 4.51 on warm-soft */
+    --warm-decor: #c4a24e;         /* decorative icons only */
+    --warm-soft: #f5efd8;
+    /* Danger — error text, informational */
+    --danger: #985f46;             /* 5.17 on card · 4.56 on danger-soft */
+    --danger-decor: #c47a5a;       /* borders only */
+    --danger-soft: #fceee8;
+    --btn-bg: #3d3830;
+    --btn-text: #faf7f2;
+    --serif: 'DM Serif Display', 'Playfair Display', 'Georgia', 'Times New Roman', serif;
+    --sans: 'Sora', 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body { background: var(--bg); color: var(--text); font-family: var(--sans); font-weight: 400; line-height: 1.5; min-height: 100vh; -webkit-font-smoothing: antialiased; }
+  button { font-family: inherit; }
+  input, button { -webkit-appearance: none; }
+  input:focus, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  a { color: var(--accent); }
+  .wrap { max-width: 420px; margin: 0 auto; padding: 24px 20px 40px; }
+  .heading { font-family: var(--serif); font-weight: 400; letter-spacing: 0.3px; font-variant-ligatures: none; -webkit-font-feature-settings: "liga" 0, "clig" 0, "dlig" 0; font-feature-settings: "liga" 0, "clig" 0, "dlig" 0; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 20px; }
+  .btn-p { display: block; width: 100%; padding: 14px; border: none; border-radius: 14px; background: var(--btn-bg); color: var(--btn-text); font-family: var(--sans); font-weight: 500; font-size: 14px; cursor: pointer; letter-spacing: 0.3px; min-height: 48px; transition: opacity 0.2s; }
+  .btn-p:disabled { opacity: 0.4; cursor: not-allowed; }
+  .btn-s { display: block; width: 100%; padding: 14px; border: 1px solid var(--border); border-radius: 14px; background: var(--card); color: var(--text); font-family: var(--sans); font-weight: 500; font-size: 14px; cursor: pointer; letter-spacing: 0.3px; min-height: 48px; }
+  .input { display: block; width: 100%; padding: 12px 14px; border: 1px solid var(--border); border-radius: 12px; font-family: var(--sans); font-size: 14px; color: var(--text); background: var(--card); outline: none; }
+  .pill { padding: 7px 16px; border-radius: 20px; border: 1px solid var(--border); background: var(--card); font-family: var(--sans); font-size: 12px; font-weight: 500; cursor: pointer; transition: all 0.2s; min-height: 36px; color: var(--text); }
+  .pill.on { background: var(--btn-bg); color: var(--btn-text); border-color: var(--btn-bg); }
+  .label { font-size: 12px; font-weight: 500; color: var(--text-mid); letter-spacing: 0.5px; margin-bottom: 6px; }
+  .avatar { border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: var(--serif); color: #fff; flex-shrink: 0; }
+  .progress-track { height: 3px; border-radius: 2px; background: var(--border); overflow: hidden; }
+  .progress-fill { height: 100%; border-radius: 2px; transition: width 0.4s ease; }
+  .steps { display: flex; gap: 6px; margin-bottom: 32px; }
+  .step { flex: 1; height: 3px; border-radius: 2px; background: var(--border); transition: background 0.3s; }
+  .step.on { background: var(--accent); }
+
+  @keyframes dh-fi { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes dh-pop { 0% { transform: scale(0.8); opacity: 0; } 50% { transform: scale(1.05); } 100% { transform: scale(1); opacity: 1; } }
+  @keyframes dh-check { 0% { transform: scale(0); } 60% { transform: scale(1.2); } 100% { transform: scale(1); } }
+  @keyframes dh-confetti { 0% { transform: translateY(0) rotate(0); opacity: 1; } 100% { transform: translateY(120px) rotate(720deg); opacity: 0; } }
+  .dh-fi { animation: dh-fi 0.4s ease both; }
+  .dh-pop { animation: dh-pop 0.3s ease both; }
+  .dh-check { animation: dh-check 0.3s ease both; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+</style>
+</head>
+<body>
+
+<div id="root"></div>
+
+<!-- Firebase SDK (compat mode for simplicity) -->
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+
+<script>
+// ═══════════════════════════════════════════════════════════════
+// DAILY HABITS v2.0 — Firebase HTML Deploy
+// ═══════════════════════════════════════════════════════════════
+
+// ─── FIREBASE CONFIG ────────────────────────────────────────
+// REPLACE THESE PLACEHOLDER VALUES WITH YOUR FIREBASE CONFIG
+// From: Firebase Console > Project Settings > Your apps > Web app
+const FIREBASE_CONFIG = {
+  apiKey: "YOUR_API_KEY_HERE",
+  authDomain: "YOUR_PROJECT.firebaseapp.com",
+  databaseURL: "https://YOUR_PROJECT-default-rtdb.firebaseio.com",
+  projectId: "YOUR_PROJECT_ID",
+  storageBucket: "YOUR_PROJECT.appspot.com",
+  messagingSenderId: "YOUR_SENDER_ID",
+  appId: "YOUR_APP_ID",
+};
+
+// ─── FAMILY CODE MANAGEMENT ─────────────────────────────────
+// Each device stores its family code in localStorage. Parent creates a family
+// (generates a code), kids join an existing family (enter the parent's code).
+// This replaces the hardcoded FAMILY_ID that caused every device to share data.
+
+const FAMILY_CODE_KEY = "dh_family_code";
+
+function getStoredFamilyCode() {
+  try { return localStorage.getItem(FAMILY_CODE_KEY) || null; }
+  catch { return null; }
+}
+
+function setStoredFamilyCode(code) {
+  try { localStorage.setItem(FAMILY_CODE_KEY, code); return true; }
+  catch (e) { console.error("Couldn't save family code:", e); return false; }
+}
+
+function clearStoredFamilyCode() {
+  try { localStorage.removeItem(FAMILY_CODE_KEY); } catch {}
+}
+
+// Generate a short, readable family code. Avoids confusable chars (0/O, 1/I/L).
+function generateFamilyCode() {
+  const chars = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"; // no 0, O, 1, I, L
+  let out = "";
+  for (let i = 0; i < 6; i++) {
+    out += chars[Math.floor(Math.random() * chars.length)];
+  }
+  return out;
+}
+
+// Active family code for this session — loaded once on boot, set by setup flow.
+// Dynamic (re-readable) instead of a one-time constant so reset flows can clear it.
+let FAMILY_ID = getStoredFamilyCode();
+
+// ─── CONFIG VALIDATION ──────────────────────────────────────
+// Critical: Firebase crashes silently on placeholder config before anything renders.
+// Detect and show a setup screen instead.
+function hasValidConfig() {
+  const placeholders = ["YOUR_API_KEY_HERE", "YOUR_PROJECT", "YOUR_PROJECT_ID", "YOUR_SENDER_ID", "YOUR_APP_ID"];
+  const values = Object.values(FIREBASE_CONFIG).join(" ");
+  return !placeholders.some(p => values.includes(p));
+}
+
+if (!hasValidConfig()) {
+  document.getElementById("root").innerHTML = `
+    <div class="wrap" style="padding-top: 60px;">
+      <h1 class="heading" style="font-size: 28px; margin-bottom: 12px;">setup required</h1>
+      <p style="font-size: 14px; color: var(--text-mid); margin-bottom: 24px; line-height: 1.7;">
+        This app needs a Firebase configuration before it can run. Open this HTML file in a text editor and replace the placeholder values near the top of the <code style="background: var(--border-light); padding: 1px 6px; border-radius: 4px; font-size: 12px;">&lt;script&gt;</code> tag.
+      </p>
+      <div class="card" style="background: var(--warm-soft); border-color: transparent; margin-bottom: 16px;">
+        <p class="heading" style="font-size: 16px; margin-bottom: 8px;">what to replace</p>
+        <p style="font-size: 13px; color: var(--text-mid); line-height: 1.7;">
+          &bull; just the <code>FIREBASE_CONFIG</code> object with your project values<br>
+          &bull; family codes are now generated automatically &mdash; no need to set one manually
+        </p>
+      </div>
+      <div class="card">
+        <p class="heading" style="font-size: 16px; margin-bottom: 8px;">where to find your config</p>
+        <p style="font-size: 13px; color: var(--text-mid); line-height: 1.7;">
+          1. Go to <a href="https://console.firebase.google.com" target="_blank">console.firebase.google.com</a><br>
+          2. Open your project &rarr; Project Settings (gear icon)<br>
+          3. Scroll to "Your apps" &rarr; select your Web app<br>
+          4. Copy the <code>firebaseConfig</code> object values
+        </p>
+      </div>
+      <p style="font-size: 12px; color: var(--text-soft); text-align: center; margin-top: 20px;">see SETUP-GUIDE.md for full walkthrough</p>
+    </div>
+  `;
+  throw new Error("Firebase config not set");
+}
+
+// ─── FIREBASE INIT ──────────────────────────────────────────
+firebase.initializeApp(FIREBASE_CONFIG);
+const db = firebase.database();
+const auth = firebase.auth();
+
+// ─── CONSTANTS ──────────────────────────────────────────────
+const VER = 2;
+const PTS = 5;
+const BONUS = 20;
+const STREAK_THRESH = 0.8;
+const MAX_INPUT = 200;
+const DEBOUNCE_MS = 800;
+
+const AVATAR_GRADIENTS = [
+  ["#d4a0a0", "#e8c4b8"], ["#8fb3a5", "#b8d4ca"], ["#c4a24e", "#e8d49a"],
+  ["#a094c4", "#c8bfe8"], ["#d49a7a", "#e8c4a8"], ["#7d8c9e", "#b0bcc8"],
+];
+
+const SUGGESTIONS = {
+  "hygiene & self-care": ["brush teeth","waterflosser / floss","wash face","skincare routine","deodorant","shower or bath","brush hair","clean retainer / elastics"],
+  "bathroom habits": ["clear counter when done","put away hair tools + products","hang up towel after use","wipe down shower","clothes in hamper — not floor"],
+  "bedroom habits": ["make bed","10-min room reset","dirty clothes in hamper","put clean clothes away","empty bedroom trash"],
+  "kitchen & meals": ["eat breakfast","clean up after meals","wipe counter after cooking","load or unload dishwasher","clean up after snack","take out trash / recycling"],
+  "school & planning": ["homework done","read for 20 minutes","check planner — anything due?","unpack backpack","pack backpack for tomorrow","pick out tomorrow's outfit"],
+  "executive functioning": ["check the time — on track?","write top 3 priorities","check calendar — anything coming up?","process inbox / messages","set timer for focused work","put things back where they belong","launch pad check — keys · wallet · phone"],
+  "pets": ["feed pets","check / refill water bowl","walk or let pets out"],
+  "around the house": ["shoes put away","one surface declutter","sort mail","laundry — start, move, or fold","5-min pickup — 10 things away"],
+  "wind down & wellness": ["devices charging — not in bed","screens off by bedtime","drink water","take meds / vitamins","one good thing about today"],
+};
+
+const DEFAULT_KID = {
+  morning: [
+    { id: "h1", label: "brush teeth + floss" },
+    { id: "h2", label: "wash face · skincare · deodorant" },
+    { id: "h3", label: "bathroom reset — counter clear, products away" },
+    { id: "h4", label: "dressed · bed made · shoes away" },
+    { id: "h5", label: "breakfast & clean up after" },
+    { id: "h6", label: "check the time — on track?" },
+  ],
+  "after school": [
+    { id: "h7", label: "shoes & backpack away" },
+    { id: "h8", label: "homework + read 20 min" },
+    { id: "h9", label: "check planner — anything due?" },
+  ],
+  evening: [
+    { id: "h10", label: "shower or bath" },
+    { id: "h11", label: "brush teeth + retainer in" },
+    { id: "h12", label: "room reset — floor & desk clear" },
+    { id: "h13", label: "backpack packed for tomorrow" },
+    { id: "h14", label: "screens off · devices charging" },
+  ],
+};
+
+const DEFAULT_PARENT = {
+  morning: [
+    { id: "p1", label: "launch pad check — keys · wallet · phone" },
+    { id: "p2", label: "top 3 priorities for today" },
+    { id: "p3", label: "timed inbox — 15 min max" },
+  ],
+  afternoon: [
+    { id: "p4", label: "one-surface declutter" },
+    { id: "p5", label: "check calendar — anything tomorrow?" },
+  ],
+  evening: [
+    { id: "p6", label: "pack bags for tomorrow" },
+    { id: "p7", label: "kitchen reset" },
+    { id: "p8", label: "one good thing about today" },
+  ],
+};
+
+// ─── UTILS ──────────────────────────────────────────────────
+const uid = () => `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+const today = () => new Date().toISOString().slice(0, 10);
+const sanitize = (s) => String(s || "").trim().slice(0, MAX_INPUT);
+// Firebase-safe keys: strip illegal chars . $ # [ ] /
+const fbKey = (s) => String(s || "").replace(/[.$#\[\]\/]/g, "_");
+const pct = (d, t) => (t === 0 ? 0 : Math.round((d / t) * 100));
+const pctColor = (p) => p >= 80 ? "var(--accent)" : p >= 50 ? "var(--warm)" : "var(--danger)";
+const escapeHtml = (s) => String(s || "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+/**
+ * Hash a PIN using SHA-256 with a versioned salt. Matches the JSX implementation.
+ * PIN is friction against casual child access, not a real secret — see ADR-004.
+ * But storing plaintext in state/Firebase is worse than necessary, so we hash.
+ */
+async function hashPin(pin) {
+  if (!pin) return "";
+  if (!window.crypto?.subtle) {
+    console.warn("Web Crypto unavailable — storing PIN less securely");
+    return `plain:${pin}`;
+  }
+  try {
+    const encoder = new TextEncoder();
+    const data = encoder.encode(`dh-salt-v1:${pin}`);
+    const buf = await window.crypto.subtle.digest("SHA-256", data);
+    return Array.from(new Uint8Array(buf))
+      .map(b => b.toString(16).padStart(2, "0"))
+      .join("");
+  } catch (e) {
+    console.error("hashPin failed, falling back to plain:", e);
+    return `plain:${pin}`;
+  }
+}
+
+function flatHabits(name, members, kidH, parentH, rot) {
+  const m = members.find(x => x.name === name);
+  if (!m) return [];
+  const src = m.role === "parent" ? parentH : kidH;
+  const flat = [];
+  Object.entries(src || {}).forEach(([cat, items]) => {
+    (items || []).forEach(t => flat.push({ ...t, category: cat }));
+  });
+  if (m.role !== "parent" && rot && rot.length > 0) {
+    const dayIdx = Math.floor(Date.now() / 86400000);
+    const kidIdx = members.filter(x => x.role !== "parent").findIndex(x => x.name === name);
+    if (kidIdx >= 0) {
+      const rotIdx = (dayIdx + kidIdx) % rot.length;
+      flat.push({ ...rot[rotIdx], category: "today's rotation" });
+    }
+  }
+  return flat;
+}
+
+// ─── STATE ──────────────────────────────────────────────────
+const state = {
+  members: [],
+  kidH: DEFAULT_KID,
+  parentH: DEFAULT_PARENT,
+  rot: [{ id: "r1", label: "dishes — load or unload" }, { id: "r2", label: "room reset — common area" }],
+  checks: {},
+  who: null,
+  setupDone: false,
+  pin: "",
+  version: VER,
+  loaded: false,
+  error: null,
+  // UI state
+  setupStep: 0,
+  setupMems: [{ name: "", role: "child" }],
+  setupKidH: null,
+  setupParentH: null,
+  setupRot: null,
+  setupPin: "",
+  setupSugCat: null,
+  tab: "today",
+  unlocked: false,
+  pinInput: "",
+  dashSugCat: null,
+  justCompleted: false,
+  // Calendar/stats feature
+  view: "today",           // kid view: today | stats | calendar
+  selectedDate: null,      // YYYY-MM-DD string when a calendar day is tapped
+  calendarCursor: null,    // Date obj of the month currently displayed (null = current month)
+  histKid: null,           // dashboard history: which kid is being viewed
+};
+
+// ─── FIREBASE SYNC ──────────────────────────────────────────
+let metaTimer = null;
+let famRef = null;            // Set by connectToFamily(); null until family code is known
+let metaListener = null;       // Firebase listener refs kept so we can detach on family switch
+let checksListener = null;
+
+/**
+ * Connect (or reconnect) this client to a family. Called once a family code is
+ * established — either newly created via setup, or joined via an existing code.
+ */
+function connectToFamily(code) {
+  // Detach old listeners if switching family
+  if (famRef) {
+    try {
+      if (metaListener) famRef.child("meta").off("value", metaListener);
+      if (checksListener) famRef.child("checks").off("value", checksListener);
+    } catch (e) { console.error("Listener cleanup failed:", e); }
+  }
+  // Cancel any pending debounced meta save against the old ref (BUG-013)
+  clearTimeout(metaTimer);
+
+  FAMILY_ID = code;
+  famRef = db.ref(`families/${fbKey(code)}`);
+
+  // Reset local state before the remote data replaces it, to avoid showing
+  // stale data from a previous family momentarily.
+  state.members = [];
+  state.kidH = DEFAULT_KID;
+  state.parentH = DEFAULT_PARENT;
+  state.rot = [{ id: "r1", label: "dishes — load or unload" }, { id: "r2", label: "room reset — common area" }];
+  state.checks = {};
+  state.setupDone = false;
+  state.pin = "";
+  state.who = null;
+  state.loaded = false;
+
+  // Meta listener — family config
+  metaListener = famRef.child("meta").on("value", async (snap) => {
+    const meta = snap.val();
+    if (meta) {
+      state.members = meta.members || [];
+      state.kidH = meta.kidH || DEFAULT_KID;
+      state.parentH = meta.parentH || DEFAULT_PARENT;
+      state.rot = meta.rot || state.rot;
+      state.pin = meta.pin || "";
+      state.setupDone = !!meta.setupDone;
+      if ((meta.version || 1) < VER) {
+        console.log(`Migrating from v${meta.version || 1} to v${VER}`);
+        state.version = VER;
+        saveMeta();
+      }
+      // Migrate plaintext PINs from older deploys to hashed (BUG-008).
+      // A plaintext PIN is exactly 4 digits. A hashed one is 64 hex chars.
+      if (state.pin && /^\d{4}$/.test(state.pin)) {
+        console.log("Migrating plaintext PIN to hashed");
+        state.pin = await hashPin(state.pin);
+        saveMeta();
+      }
+    }
+    state.loaded = true;
+    render();
+  }, (err) => {
+    console.error("Meta listener error:", err);
+    state.error = err.message;
+    state.loaded = true;
+    render();
+  });
+
+  // Checks listener
+  checksListener = famRef.child("checks").on("value", (snap) => {
+    state.checks = snap.val() || {};
+    render();
+  }, (err) => {
+    console.error("Checks listener error:", err);
+  });
+}
+
+function saveMeta() {
+  if (!famRef) return;
+  clearTimeout(metaTimer);
+  // Capture famRef at schedule time so a later connectToFamily/leaveFamily can't
+  // redirect this pending write to the wrong bucket (BUG-013)
+  const refAtScheduleTime = famRef;
+  metaTimer = setTimeout(() => {
+    // If the family ref has changed between scheduling and execution, abort.
+    // The new family context will produce its own saveMeta if anything changed.
+    if (refAtScheduleTime !== famRef) return;
+    refAtScheduleTime.child("meta").set({
+      members: state.members,
+      kidH: state.kidH,
+      parentH: state.parentH,
+      rot: state.rot,
+      pin: state.pin,
+      setupDone: state.setupDone,
+      version: VER,
+    }).catch(e => {
+      console.error("saveMeta failed:", e);
+      showToast("Couldn't save changes. Check your connection and try again.", true);
+    });
+  }, DEBOUNCE_MS);
+}
+
+function saveCheck(name, id, value) {
+  if (!famRef) return;
+  const key = `${fbKey(name)}/${today()}/${fbKey(id)}`;
+  famRef.child(`checks/${key}`).set(value).catch(e => {
+    console.error("saveCheck failed:", e);
+    showToast("Couldn't save that check. Check your connection.", true);
+  });
+}
+
+// ─── COMPUTED HELPERS ───────────────────────────────────────
+function isChecked(name, id) {
+  const d = today();
+  return !!(state.checks[fbKey(name)] && state.checks[fbKey(name)][d] && state.checks[fbKey(name)][d][fbKey(id)]);
+}
+
+function toggle(name, id) {
+  const current = isChecked(name, id);
+  saveCheck(name, id, !current);
+  // Optimistic update
+  const nk = fbKey(name), ik = fbKey(id), d = today();
+  if (!state.checks[nk]) state.checks[nk] = {};
+  if (!state.checks[nk][d]) state.checks[nk][d] = {};
+  state.checks[nk][d][ik] = !current;
+  checkAllDone(name);
+  render();
+}
+
+function doneCount(name) {
+  const d = today();
+  const dc = state.checks[fbKey(name)]?.[d] || {};
+  return Object.values(dc).filter(Boolean).length;
+}
+
+function getFlat(name) { return flatHabits(name, state.members, state.kidH, state.parentH, state.rot); }
+
+function getPoints(name) {
+  let total = 0;
+  const personChecks = state.checks[fbKey(name)] || {};
+  const all = getFlat(name).length;
+  Object.entries(personChecks).forEach(([date, dayChecks]) => {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return;
+    const done = Object.values(dayChecks).filter(Boolean).length;
+    total += done * PTS;
+    if (done >= all && all > 0) total += BONUS;
+  });
+  return total;
+}
+
+function getStreak(name) {
+  const personChecks = state.checks[fbKey(name)] || {};
+  const all = getFlat(name).length;
+  if (all === 0) return 0;
+  const dates = Object.keys(personChecks).filter(k => /^\d{4}-\d{2}-\d{2}$/.test(k)).sort().reverse();
+  let streak = 0;
+  for (const d of dates) {
+    const done = Object.values(personChecks[d]).filter(Boolean).length;
+    if (done / all >= STREAK_THRESH) streak++;
+    else break;
+  }
+  return streak;
+}
+
+function getHistory(name) {
+  const personChecks = state.checks[fbKey(name)] || {};
+  const all = getFlat(name).length;
+  return Object.keys(personChecks)
+    .filter(k => /^\d{4}-\d{2}-\d{2}$/.test(k))
+    .sort().reverse().slice(0, 14)
+    .map(d => {
+      const done = Object.values(personChecks[d]).filter(Boolean).length;
+      return { date: d, done, total: all, pct: pct(done, all) };
+    });
+}
+
+// ─── CALENDAR & STATS HELPERS (ported from React version) ──────
+// Date utilities in local time.
+function formatLocalDate(d) {
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${y}-${m}-${day}`;
+}
+function parseLocalDate(s) {
+  const [y, m, d] = String(s).split("-").map(Number);
+  return new Date(y, m - 1, d, 12, 0, 0); // noon-anchored, avoids DST edge cases
+}
+function startOfWeek(d, weekStartsOn = 0) {
+  const c = new Date(d);
+  const dow = c.getDay();
+  const diff = (dow - weekStartsOn + 7) % 7;
+  c.setDate(c.getDate() - diff);
+  c.setHours(12, 0, 0, 0);
+  return c;
+}
+function startOfMonth(d) { return new Date(d.getFullYear(), d.getMonth(), 1, 12, 0, 0); }
+function endOfMonth(d) { return new Date(d.getFullYear(), d.getMonth() + 1, 0, 12, 0, 0); }
+function addDays(d, n) { const c = new Date(d); c.setDate(c.getDate() + n); return c; }
+
+/**
+ * Compute aggregate stats across a date range.
+ * Returns { days, daysWithData, avgPct, daysMetThreshold }
+ * Note: this HTML version uses name-keyed checks (older schema) — fbKey(name) does that.
+ */
+function computeStats(name, fromDateStr, toDateStr) {
+  const personChecks = state.checks[fbKey(name)] || {};
+  const currentTotal = getFlat(name).length;
+  const from = parseLocalDate(fromDateStr);
+  const to = parseLocalDate(toDateStr);
+  const days = Math.round((to - from) / 86400000) + 1;
+
+  let daysWithData = 0, pctSum = 0, daysMetThreshold = 0, totalDone = 0, totalPossible = 0;
+  for (let i = 0; i < days; i++) {
+    const d = addDays(from, i);
+    const dateStr = formatLocalDate(d);
+    const dayChecks = personChecks[dateStr];
+    if (!dayChecks) continue;
+    const values = Object.values(dayChecks);
+    const done = values.filter(Boolean).length;
+    // HTML version doesn't yet have day-total snapshots, so fall back to current total
+    const dayTotal = Math.max(values.length, currentTotal);
+    if (dayTotal === 0) continue;
+    daysWithData++;
+    const dayPct = done / dayTotal;
+    pctSum += dayPct;
+    totalDone += done;
+    totalPossible += dayTotal;
+    if (dayPct >= STREAK_THRESH) daysMetThreshold++;
+  }
+  return {
+    days,
+    daysWithData,
+    avgPct: daysWithData > 0 ? Math.round((pctSum / daysWithData) * 100) : 0,
+    daysMetThreshold,
+    totalDone,
+    totalPossible,
+  };
+}
+
+/**
+ * Get detail for a single day: habit list with checked state for that date.
+ * Includes ghost entries for checked habits no longer in the current list.
+ */
+function getDayDetail(name, dateStr) {
+  const personChecks = state.checks[fbKey(name)] || {};
+  const dayChecks = personChecks[dateStr] || {};
+  const currentFlat = getFlat(name);
+
+  const habits = currentFlat.map(h => ({ ...h, checked: !!dayChecks[fbKey(h.id)] }));
+  const currentKeys = new Set(currentFlat.map(h => fbKey(h.id)));
+  Object.entries(dayChecks).forEach(([k, v]) => {
+    if (v && !currentKeys.has(k)) {
+      habits.push({ id: k, label: "(removed habit)", category: "archived", checked: true, isGhost: true });
+    }
+  });
+  const done = Object.values(dayChecks).filter(Boolean).length;
+  const dayTotal = Math.max(habits.length, currentFlat.length);
+  return { date: dateStr, total: dayTotal, done, pct: pct(done, dayTotal), habits };
+}
+
+/**
+ * Set a habit's check value for a specific date (parent-only back-fill).
+ * Writes directly to Firebase — no debouncing, it's a deliberate action.
+ */
+function setCheckForDate(name, dateStr, habitId, value) {
+  if (!famRef) return;
+  const key = `${fbKey(name)}/${dateStr}/${fbKey(habitId)}`;
+  famRef.child(`checks/${key}`).set(!!value).catch(e => {
+    console.error("setCheckForDate failed:", e);
+    showToast("Couldn't save that back-fill. Check your connection.", true);
+    // Roll back the optimistic update since the write failed
+    if (state.checks[fbKey(name)]?.[dateStr]) {
+      delete state.checks[fbKey(name)][dateStr][fbKey(habitId)];
+      render();
+    }
+  });
+  // Optimistic update
+  const nk = fbKey(name), ik = fbKey(habitId);
+  if (!state.checks[nk]) state.checks[nk] = {};
+  if (!state.checks[nk][dateStr]) state.checks[nk][dateStr] = {};
+  state.checks[nk][dateStr][ik] = !!value;
+  render();
+}
+
+function checkAllDone(name) {
+  const flat = getFlat(name);
+  const done = doneCount(name);
+  if (done === flat.length && flat.length > 0) {
+    fireConfetti();
+    state.justCompleted = true;
+    setTimeout(() => { state.justCompleted = false; render(); }, 3000);
+  }
+}
+
+// ─── CONFETTI ───────────────────────────────────────────────
+function fireConfetti() {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const existing = document.getElementById("dh-confetti");
+  if (existing) existing.remove();
+  const container = document.createElement("div");
+  container.id = "dh-confetti";
+  container.setAttribute("aria-hidden", "true");
+  container.style.cssText = "position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999;overflow:hidden";
+  document.body.appendChild(container);
+  const colors = ["#7d8c6e", "#c4a24e", "#c47a5a", "#d4a0a0", "#8fb3a5", "#a094c4"];
+  for (let i = 0; i < 40; i++) {
+    const p = document.createElement("div");
+    const s = 4 + Math.random() * 6;
+    p.style.cssText = `position:absolute;top:-10px;left:${Math.random() * 100}%;width:${s}px;height:${s}px;background:${colors[i % colors.length]};border-radius:${Math.random() > 0.5 ? "50%" : "2px"};animation:dh-confetti ${0.8 + Math.random() * 0.6}s ease ${Math.random() * 0.3}s both`;
+    container.appendChild(p);
+  }
+  setTimeout(() => container.remove(), 1800);
+}
+
+// ─── RENDERING ──────────────────────────────────────────────
+const root = document.getElementById("root");
+
+function avatarHtml(name, idx = 0, size = 44) {
+  const [g1, g2] = AVATAR_GRADIENTS[idx % AVATAR_GRADIENTS.length];
+  const letter = (name || "?")[0].toUpperCase();
+  return `<div class="avatar" aria-hidden="true" style="width:${size}px;height:${size}px;font-size:${size * 0.4}px;background:linear-gradient(135deg, ${g1}, ${g2});box-shadow: 0 2px 8px ${g1}33;">${escapeHtml(letter)}</div>`;
+}
+
+// ─── STATS PANEL ─────────────────────────────────────────────
+// Four cards: this week / this month (calendar resets), last 7 / last 30 (rolling).
+function statsPanelHtml(name) {
+  const now = new Date();
+  const todayStr = formatLocalDate(now);
+  const weekStart = formatLocalDate(startOfWeek(now));
+  const monthStart = formatLocalDate(startOfMonth(now));
+  const last7 = formatLocalDate(addDays(now, -6));
+  const last30 = formatLocalDate(addDays(now, -29));
+
+  const thisWeek = computeStats(name, weekStart, todayStr);
+  const thisMonth = computeStats(name, monthStart, todayStr);
+  const rolling7 = computeStats(name, last7, todayStr);
+  const rolling30 = computeStats(name, last30, todayStr);
+
+  const monthLabel = now.toLocaleDateString("en-US", { month: "long" });
+
+  const card = (label, sub, s) => `
+    <div class="card" style="padding:14px 16px;">
+      <p style="font-size:11px;font-weight:600;color:var(--text-soft);letter-spacing:0.8px;text-transform:uppercase;">${escapeHtml(label)}</p>
+      <p style="font-size:10px;color:var(--text-soft);margin-top:1px;margin-bottom:10px;">${escapeHtml(sub)}</p>
+      <div style="display:flex;gap:14px;align-items:baseline;">
+        <div>
+          <p class="heading" style="font-size:28px;color:${pctColor(s.avgPct)};line-height:1;">${s.avgPct}<span style="font-size:16px;">%</span></p>
+          <p style="font-size:10px;color:var(--text-mid);margin-top:2px;">avg daily</p>
+        </div>
+        <div style="border-left:1px solid var(--border-light);padding-left:14px;">
+          <p style="font-size:16px;font-weight:500;">${s.daysMetThreshold}<span style="font-size:11px;color:var(--text-mid);"> / ${s.days}</span></p>
+          <p style="font-size:10px;color:var(--text-mid);margin-top:2px;">days on track</p>
+        </div>
+      </div>
+    </div>
+  `;
+
+  return `
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        ${card("this week", "Sun–today", thisWeek)}
+        ${card("this month", monthLabel, thisMonth)}
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        ${card("last 7 days", "rolling", rolling7)}
+        ${card("last 30 days", "rolling", rolling30)}
+      </div>
+    </div>
+  `;
+}
+
+// ─── CALENDAR ────────────────────────────────────────────────
+// Month grid with colored completion rings. Tapping a day sets state.selectedDate.
+function calendarHtml(name) {
+  const cursor = state.calendarCursor ? new Date(state.calendarCursor) : startOfMonth(new Date());
+  const monthStart = startOfMonth(cursor);
+  const monthEnd = endOfMonth(cursor);
+  const firstDow = monthStart.getDay();
+  const todayStr = formatLocalDate(new Date());
+
+  const personChecks = state.checks[fbKey(name)] || {};
+  const currentTotal = getFlat(name).length;
+
+  const cells = [];
+  for (let i = 0; i < firstDow; i++) cells.push(null);
+  for (let d = 1; d <= monthEnd.getDate(); d++) {
+    const date = new Date(cursor.getFullYear(), cursor.getMonth(), d, 12);
+    const dateStr = formatLocalDate(date);
+    const dayChecks = personChecks[dateStr];
+    let pctVal = null;
+    if (dayChecks) {
+      const values = Object.values(dayChecks);
+      const done = values.filter(Boolean).length;
+      const dayTotal = Math.max(values.length, currentTotal);
+      pctVal = dayTotal > 0 ? Math.round((done / dayTotal) * 100) : 0;
+    }
+    cells.push({
+      day: d,
+      dateStr,
+      pct: pctVal,
+      isFuture: dateStr > todayStr,
+      isToday: dateStr === todayStr,
+    });
+  }
+
+  const monthLabel = cursor.toLocaleDateString("en-US", { month: "long", year: "numeric" });
+  const dowLabels = ["s", "m", "t", "w", "t", "f", "s"];
+
+  const cellHtml = (cell, i) => {
+    if (!cell) return `<div style="aspect-ratio:1;min-height:40px;"></div>`;
+    const hasData = cell.pct !== null;
+    const color = hasData ? pctColor(cell.pct) : "var(--text-faint-decor)";
+    const bg = hasData && cell.pct >= 80 ? "var(--accent-soft)"
+             : hasData && cell.pct >= 50 ? "var(--warm-soft)"
+             : hasData ? "var(--danger-soft)"
+             : "transparent";
+    const isHighlighted = cell.dateStr === state.selectedDate;
+    const border = cell.isToday ? "2px solid var(--accent)"
+                 : isHighlighted ? "2px solid var(--btn-bg)"
+                 : "1px solid transparent";
+    return `
+      <button role="gridcell"
+              ${cell.isFuture ? "disabled" : ""}
+              onclick="${cell.isFuture ? "" : `tapCalendarDay('${cell.dateStr}')`}"
+              aria-label="${cell.dateStr}${hasData ? ` — ${cell.pct}% complete` : " — no data"}${cell.isToday ? " (today)" : ""}"
+              style="aspect-ratio:1;min-height:40px;border:${border};border-radius:10px;background:${bg};cursor:${cell.isFuture ? 'default' : 'pointer'};opacity:${cell.isFuture ? 0.3 : 1};display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--sans);padding:2px;gap:1px;">
+        <span style="font-size:12px;font-weight:${cell.isToday ? 600 : 400};color:var(--text);">${cell.day}</span>
+        ${hasData ? `<span style="font-size:9px;color:${color};font-weight:500;">${cell.pct}%</span>` : ""}
+      </button>
+    `;
+  };
+
+  return `
+    <div class="card" style="padding:16px 12px;">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;padding:0 4px;">
+        <button onclick="calPrev()" style="background:none;border:none;font-size:18px;color:var(--text-mid);cursor:pointer;min-width:36px;min-height:36px;" aria-label="Previous month">&larr;</button>
+        <p class="heading" style="flex:1;text-align:center;font-size:16px;">${escapeHtml(monthLabel)}</p>
+        <button onclick="calNext()" style="background:none;border:none;font-size:18px;color:var(--text-mid);cursor:pointer;min-width:36px;min-height:36px;" aria-label="Next month">&rarr;</button>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(7, 1fr);gap:2px;margin-bottom:4px;">
+        ${dowLabels.map(d => `<p style="text-align:center;font-size:10px;color:var(--text-soft);letter-spacing:0.5px;padding:4px 0;">${d}</p>`).join("")}
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(7, 1fr);gap:2px;" role="grid" aria-label="${escapeHtml(monthLabel)}">
+        ${cells.map(cellHtml).join("")}
+      </div>
+    </div>
+  `;
+}
+
+// ─── DAY DETAIL SHEET ───────────────────────────────────────
+// Bottom-sheet modal: what was checked/missed on a specific date.
+// editable=true for parent view (back-fill allowed), false for kid view.
+function dayDetailSheetHtml(name, dateStr, editable) {
+  const detail = getDayDetail(name, dateStr);
+  if (!detail) return "";
+
+  const dateLabel = parseLocalDate(dateStr).toLocaleDateString("en-US", {
+    weekday: "long", month: "long", day: "numeric", year: "numeric",
+  });
+
+  const grouped = {};
+  detail.habits.forEach(h => {
+    if (!grouped[h.category]) grouped[h.category] = [];
+    grouped[h.category].push(h);
+  });
+
+  const habitRow = (h) => {
+    const circleHtml = h.checked
+      ? `<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6l3 3 5-5" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+      : "";
+    const circle = `<div style="width:22px;height:22px;border-radius:50%;border:2px solid ${h.checked ? 'var(--accent)' : 'var(--border)'};display:flex;align-items:center;justify-content:center;flex-shrink:0;">${circleHtml}</div>`;
+    const tappable = editable && !h.isGhost
+      ? `<button onclick="backfillToggle('${escapeHtml(name).replace(/'/g, "\\'")}', '${dateStr}', '${escapeHtml(h.id).replace(/'/g, "\\'")}', ${!h.checked})" aria-pressed="${h.checked}" aria-label="${escapeHtml(h.label)}${h.checked ? ' — done' : ' — not done'}" style="background:none;border:none;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center;">${circle}</button>`
+      : circle;
+
+    return `
+      <div style="display:flex;align-items:center;gap:12px;padding:12px 16px;margin-bottom:6px;border-radius:14px;border:1px solid ${h.checked ? 'rgba(93,107,80,0.25)' : 'var(--border)'};background:${h.checked ? 'var(--accent-soft)' : 'var(--card)'};opacity:${h.isGhost ? 0.6 : 1};">
+        ${tappable}
+        <span style="flex:1;font-size:14px;color:${h.checked ? 'var(--text-mid)' : 'var(--text)'};text-decoration:${h.checked ? 'line-through' : 'none'};text-decoration-color:var(--text-faint-decor);font-style:${h.isGhost ? 'italic' : 'normal'};">${escapeHtml(h.label)}</span>
+      </div>
+    `;
+  };
+
+  const parentBanner = editable ? `
+    <div class="card" style="background:var(--warm-soft);border-color:transparent;padding:10px 14px;margin-top:12px;margin-bottom:16px;">
+      <p style="font-size:12px;color:var(--warm);">parent mode — tap a circle to back-fill missed habits for this day</p>
+    </div>
+  ` : "";
+
+  return `
+    <div role="dialog" aria-modal="true" aria-label="Detail for ${escapeHtml(dateLabel)}"
+         onclick="if(event.target===this){closeDayDetail()}"
+         style="position:fixed;inset:0;z-index:200;background:rgba(61,56,48,0.4);display:flex;align-items:flex-end;justify-content:center;">
+      <div class="dh-fi" style="background:var(--bg);width:100%;max-width:420px;max-height:85vh;overflow-y:auto;border-top-left-radius:20px;border-top-right-radius:20px;padding:24px 20px 40px;">
+        <div style="width:40px;height:4px;border-radius:2px;background:var(--border);margin:0 auto 16px;"></div>
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:4px;">
+          <div style="flex:1;">
+            <h2 class="heading" style="font-size:20px;">${escapeHtml(dateLabel)}</h2>
+            <p style="font-size:12px;color:var(--text-mid);margin-top:2px;">
+              ${detail.done} of ${detail.total} complete
+              ${detail.pct >= 80 ? `<span style="color:var(--accent);margin-left:8px;">&check; on track</span>` : ""}
+            </p>
+          </div>
+          <button onclick="closeDayDetail()" style="background:none;border:none;font-size:22px;color:var(--text-mid);cursor:pointer;min-width:40px;min-height:40px;" aria-label="Close">&times;</button>
+        </div>
+        ${parentBanner}
+        ${Object.entries(grouped).map(([cat, items]) => `
+          <div style="margin-top:16px;">
+            <p style="font-size:11px;font-weight:600;color:var(--text-soft);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;">${escapeHtml(cat)}</p>
+            ${items.map(habitRow).join("")}
+          </div>
+        `).join("")}
+        ${detail.habits.length === 0 ? `<p style="font-size:13px;color:var(--text-mid);text-align:center;margin-top:24px;">no habits tracked for this day</p>` : ""}
+      </div>
+    </div>
+  `;
+}
+
+// Calendar/stats window actions
+window.tapCalendarDay = (dateStr) => { state.selectedDate = dateStr; render(); };
+window.closeDayDetail = () => { state.selectedDate = null; render(); };
+window.calPrev = () => {
+  const c = state.calendarCursor ? new Date(state.calendarCursor) : startOfMonth(new Date());
+  c.setMonth(c.getMonth() - 1);
+  state.calendarCursor = startOfMonth(c).toISOString();
+  render();
+};
+window.calNext = () => {
+  const c = state.calendarCursor ? new Date(state.calendarCursor) : startOfMonth(new Date());
+  c.setMonth(c.getMonth() + 1);
+  state.calendarCursor = startOfMonth(c).toISOString();
+  render();
+};
+window.setKidView = (v) => { state.view = v; state.selectedDate = null; render(); };
+window.setHistKid = (name) => { state.histKid = name; state.selectedDate = null; render(); };
+window.backfillToggle = (name, dateStr, habitId, value) => {
+  setCheckForDate(name, dateStr, habitId, value);
+};
+
+function render() {
+  // Family code gate: before anything else, check that we have a code to connect with.
+  // Without this, every device would share the same hardcoded path (the old bug).
+  if (!FAMILY_ID) {
+    renderFamilyCodeGate();
+    return;
+  }
+
+  if (!state.loaded) {
+    root.innerHTML = `<div class="wrap" style="display:flex;align-items:center;justify-content:center;min-height:100vh;"><p class="heading" style="font-size:20px;color:var(--text-mid);">daily habits</p></div>`;
+    return;
+  }
+  if (state.error) {
+    root.innerHTML = `
+      <div class="wrap" style="display:flex;align-items:center;justify-content:center;min-height:100vh;">
+        <div style="text-align:center;">
+          <h1 class="heading" style="font-size:24px;margin-bottom:12px;">something went wrong</h1>
+          <p style="font-size:13px;color:var(--text-mid);margin-bottom:20px;">${escapeHtml(state.error)}</p>
+          <button class="btn-p" onclick="state.error=null;render()">try again</button>
+        </div>
+      </div>`;
+    return;
+  }
+
+  if (!state.setupDone) { renderSetup(); return; }
+  if (!state.who) { renderPicker(); return; }
+
+  const mem = state.members.find(m => m.name === state.who);
+  if (mem && mem.role === "parent") { renderDashboard(); return; }
+  renderHabitList();
+}
+
+// ─── FAMILY CODE GATE ──────────────────────────────────────
+// First thing shown on any device with no stored family code.
+// Two paths: create a new family (parent) or join an existing one (kid).
+function renderFamilyCodeGate() {
+  // UI state for this screen (not part of `state` because it's ephemeral pre-connection)
+  if (typeof state.codeGateMode === "undefined") state.codeGateMode = null; // null | 'create' | 'join'
+  if (typeof state.joinCodeInput === "undefined") state.joinCodeInput = "";
+  if (typeof state.joinError === "undefined") state.joinError = "";
+  if (typeof state.joinChecking === "undefined") state.joinChecking = false;
+
+  const mode = state.codeGateMode;
+
+  let body = "";
+  if (!mode) {
+    body = `
+      <div class="dh-fi">
+        <h1 class="heading" style="font-size:28px;margin-bottom:6px;">daily habits</h1>
+        <p style="font-size:14px;color:var(--text-mid);margin-bottom:32px;">
+          set up a new family, or join one that's already been created
+        </p>
+        <button class="btn-p" onclick="pickCodeGateMode('create')" style="margin-bottom:12px;">
+          create a new family
+        </button>
+        <button class="btn-s" onclick="pickCodeGateMode('join')">
+          join an existing family
+        </button>
+        <p style="font-size:11px;color:var(--text-soft);margin-top:24px;text-align:center;line-height:1.6;">
+          a parent usually creates the family once.<br>kids join using the code the parent shares with them.
+        </p>
+      </div>
+    `;
+  } else if (mode === "create") {
+    body = `
+      <div class="dh-fi">
+        <button onclick="pickCodeGateMode(null)" style="background:none;border:none;font-size:22px;color:var(--text-mid);cursor:pointer;padding:4px;min-width:40px;min-height:40px;margin-bottom:8px;" aria-label="Back">←</button>
+        <h1 class="heading" style="font-size:26px;margin-bottom:6px;">create a new family</h1>
+        <p style="font-size:13px;color:var(--text-mid);margin-bottom:24px;">
+          we'll generate a 6-character code. share it with family members so they can join on their phones.
+        </p>
+        <button class="btn-p" onclick="createFamily()">generate code &amp; continue</button>
+      </div>
+    `;
+  } else if (mode === "join") {
+    const invalid = state.joinError && !state.joinChecking;
+    body = `
+      <div class="dh-fi">
+        <button onclick="pickCodeGateMode(null)" style="background:none;border:none;font-size:22px;color:var(--text-mid);cursor:pointer;padding:4px;min-width:40px;min-height:40px;margin-bottom:8px;" aria-label="Back">←</button>
+        <h1 class="heading" style="font-size:26px;margin-bottom:6px;">join a family</h1>
+        <p style="font-size:13px;color:var(--text-mid);margin-bottom:24px;">
+          enter the 6-character code the parent shared with you.
+        </p>
+        <input type="text"
+               inputmode="latin"
+               autocapitalize="characters"
+               autocorrect="off"
+               maxlength="6"
+               value="${escapeHtml(state.joinCodeInput)}"
+               class="input"
+               style="text-align:center;font-size:28px;letter-spacing:8px;text-transform:uppercase;font-family:var(--sans);"
+               placeholder="ABC123"
+               aria-label="Family code"
+               oninput="updateJoinCodeInput(this.value)"
+               ${state.joinChecking ? "disabled" : ""} />
+        ${invalid ? `<p style="font-size:12px;color:var(--danger);margin-top:10px;text-align:center;">${escapeHtml(state.joinError)}</p>` : ""}
+        <button class="btn-p" style="margin-top:20px;${(state.joinCodeInput.length !== 6 || state.joinChecking) ? "opacity:0.4;pointer-events:none;" : ""}"
+                onclick="submitJoinCode()"
+                ${state.joinCodeInput.length !== 6 || state.joinChecking ? "disabled" : ""}>
+          ${state.joinChecking ? "checking..." : "join family"}
+        </button>
+      </div>
+    `;
+  }
+
+  root.innerHTML = `<div class="wrap" style="padding-top:60px;">${body}</div>`;
+}
+
+window.pickCodeGateMode = (mode) => {
+  state.codeGateMode = mode;
+  state.joinCodeInput = "";
+  state.joinError = "";
+  state.joinChecking = false;
+  render();
+};
+
+window.updateJoinCodeInput = (val) => {
+  // Uppercase, strip non-allowed chars
+  state.joinCodeInput = String(val || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 6);
+  state.joinError = "";
+  render();
+};
+
+window.createFamily = () => {
+  const code = generateFamilyCode();
+  setStoredFamilyCode(code);
+  connectToFamily(code);
+  state.codeGateMode = null;
+  // Tell user their code in a memorable way right after creation
+  alert(`Your family code is: ${code}\n\nShare this with your kids so they can join on their phones.\nYou can see this code anytime from the parent dashboard.`);
+  render();
+};
+
+window.submitJoinCode = async () => {
+  const code = state.joinCodeInput;
+  if (code.length !== 6) return;
+  state.joinChecking = true;
+  state.joinError = "";
+  render();
+
+  try {
+    // Check if a family exists at this code. We require meta to exist AND setupDone=true
+    // so kids can't join a half-created family (which would then collide with the parent's setup).
+    const snap = await db.ref(`families/${fbKey(code)}/meta`).once("value");
+    const meta = snap.val();
+    if (!meta || !meta.setupDone) {
+      state.joinChecking = false;
+      state.joinError = "no family found with that code yet — double-check with the parent";
+      render();
+      return;
+    }
+    setStoredFamilyCode(code);
+    connectToFamily(code);
+    state.codeGateMode = null;
+    state.joinChecking = false;
+    render();
+  } catch (e) {
+    console.error("Join failed:", e);
+    state.joinChecking = false;
+    state.joinError = "couldn't check that code — check your internet and try again";
+    render();
+  }
+};
+
+window.leaveFamily = () => {
+  if (!confirm("Leave this family on this device? Your family data stays in the cloud — anyone with the family code can still access it. You'll be taken back to the create/join screen.")) return;
+  clearStoredFamilyCode();
+  FAMILY_ID = null;
+  // Cancel any pending debounced meta save against the old ref (BUG-013)
+  clearTimeout(metaTimer);
+  // Detach Firebase listeners cleanly
+  if (famRef) {
+    try {
+      if (metaListener) famRef.child("meta").off("value", metaListener);
+      if (checksListener) famRef.child("checks").off("value", checksListener);
+    } catch {}
+  }
+  famRef = null;
+  metaListener = null;
+  checksListener = null;
+  state.loaded = false;
+  state.setupDone = false;
+  state.members = [];
+  state.kidH = DEFAULT_KID;
+  state.parentH = DEFAULT_PARENT;
+  state.checks = {};
+  state.who = null;
+  state.unlocked = false;
+  render();
+};
+
+// ─── SETUP WIZARD ───────────────────────────────────────────
+function renderSetup() {
+  // Initialize setup data if not yet started
+  if (!state.setupKidH) state.setupKidH = JSON.parse(JSON.stringify(DEFAULT_KID));
+  if (!state.setupParentH) state.setupParentH = JSON.parse(JSON.stringify(DEFAULT_PARENT));
+  if (!state.setupRot) state.setupRot = [{ id: uid(), label: "dishes — load or unload" }, { id: uid(), label: "room reset — common area" }];
+
+  const stepProgress = `
+    <div class="steps" role="progressbar" aria-valuenow="${state.setupStep + 1}" aria-valuemin="1" aria-valuemax="4" aria-label="Setup step ${state.setupStep + 1} of 4">
+      ${[0,1,2,3].map(i => `<div class="step ${i <= state.setupStep ? 'on' : ''}"></div>`).join("")}
+    </div>
+  `;
+
+  let content = "";
+
+  if (state.setupStep === 0) {
+    const validNames = state.setupMems.every(m => m.name.trim()) && state.setupMems.length > 0;
+    content = `
+      <div class="dh-fi">
+        <h1 class="heading" style="font-size:28px;margin-bottom:4px;">set up your family</h1>
+        <p style="font-size:13px;color:var(--text-mid);margin-bottom:28px;">add everyone who'll track daily habits</p>
+        ${state.setupMems.map((m, i) => `
+          <div class="card dh-fi" style="margin-bottom:12px;animation-delay:${i * 0.05}s;display:flex;gap:12px;align-items:center;">
+            ${avatarHtml(m.name, i, 40)}
+            <div style="flex:1;">
+              <input class="input" value="${escapeHtml(m.name)}" placeholder="name" style="margin-bottom:8px;" aria-label="Family member ${i + 1} name" oninput="updateSetupMem(${i}, 'name', this.value)" />
+              <div style="display:flex;gap:6px;">
+                ${["child", "parent"].map(r => `
+                  <button class="pill ${m.role === r ? 'on' : ''}" style="flex:1;font-size:11px;padding:5px 0;" aria-pressed="${m.role === r}" onclick="updateSetupMem(${i}, 'role', '${r}')">${r}</button>
+                `).join("")}
+              </div>
+            </div>
+            ${state.setupMems.length > 1 ? `<button onclick="removeSetupMem(${i})" style="background:none;border:none;font-size:20px;color:var(--text-faint-decor);cursor:pointer;padding:4px;min-width:32px;min-height:32px;" aria-label="Remove">&times;</button>` : ""}
+          </div>
+        `).join("")}
+        <button class="btn-s" style="margin-top:8px;margin-bottom:24px;color:var(--text-mid);" onclick="addSetupMem()">+ add person</button>
+        <button class="btn-p" ${!validNames ? "disabled" : ""} onclick="setupNext()">next</button>
+      </div>
+    `;
+  } else if (state.setupStep === 1) {
+    content = `
+      <div class="dh-fi">
+        <h1 class="heading" style="font-size:28px;margin-bottom:4px;">customize habits</h1>
+        <p style="font-size:13px;color:var(--text-mid);margin-bottom:20px;">defaults are ready — edit, remove, or add from our library</p>
+        <div style="margin-bottom:24px;">
+          <p class="label">CURRENT HABITS</p>
+          ${Object.entries(state.setupKidH).map(([cat, items]) => `
+            <div style="margin-bottom:12px;">
+              <p style="font-size:11px;font-weight:600;color:var(--text-soft);letter-spacing:1px;text-transform:uppercase;margin-bottom:6px;">${escapeHtml(cat)}</p>
+              ${items.map((item, i) => `
+                <div style="display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:${i < items.length - 1 ? '1px solid var(--border-light)' : 'none'};">
+                  <span style="flex:1;font-size:13px;">${escapeHtml(item.label)}</span>
+                  <button onclick="removeSetupHabit('${escapeHtml(cat)}', ${i})" style="background:none;border:none;color:var(--text-faint-decor);font-size:16px;cursor:pointer;padding:4px;min-width:32px;min-height:32px;" aria-label="Remove ${escapeHtml(item.label)}">&times;</button>
+                </div>
+              `).join("")}
+            </div>
+          `).join("")}
+        </div>
+        <div class="card" style="background:var(--accent-soft);border-color:transparent;margin-bottom:24px;">
+          <p class="heading" style="font-size:16px;margin-bottom:4px;">browse habit ideas</p>
+          <p style="font-size:11px;color:var(--text-mid);margin-bottom:14px;">tap a category, then tap habits to add them</p>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;${state.setupSugCat ? 'margin-bottom:14px;' : ''}" role="tablist">
+            ${Object.keys(SUGGESTIONS).map(cat => `
+              <button class="pill ${state.setupSugCat === cat ? 'on' : ''}" role="tab" aria-selected="${state.setupSugCat === cat}" style="font-size:11px;padding:5px 12px;" onclick="toggleSugCat('setup', '${escapeHtml(cat)}')">${escapeHtml(cat)}</button>
+            `).join("")}
+          </div>
+          ${state.setupSugCat ? `
+            <div class="dh-fi" role="tabpanel">
+              ${SUGGESTIONS[state.setupSugCat].map(h => {
+                const added = Object.values(state.setupKidH).flat().some(x => x.label === h);
+                return `<button ${added ? "disabled" : ""} onclick="addSugHabit('setup', '${escapeHtml(h).replace(/'/g, "\\'")}')" style="display:block;width:100%;text-align:left;padding:8px 12px;margin-top:4px;border-radius:10px;border:1px solid ${added ? 'transparent' : 'var(--border)'};background:${added ? 'transparent' : 'var(--card)'};color:${added ? 'var(--text-faint-decor)' : 'var(--text)'};font-size:13px;cursor:${added ? 'default' : 'pointer'};font-family:var(--sans);opacity:${added ? 0.5 : 1};min-height:40px;" aria-label="${added ? 'Already added' : 'Add ' + escapeHtml(h)}">${escapeHtml(h)}${added ? ' <span style="font-size:10px;color:var(--text-faint-decor);"> — added</span>' : ''}</button>`;
+              }).join("")}
+            </div>
+          ` : ""}
+        </div>
+        <div style="display:flex;gap:10px;">
+          <button class="btn-s" style="flex:1;" onclick="setupBack()">back</button>
+          <button class="btn-p" style="flex:2;" onclick="setupNext()">next</button>
+        </div>
+      </div>
+    `;
+  } else if (state.setupStep === 2) {
+    content = `
+      <div class="dh-fi">
+        <h1 class="heading" style="font-size:28px;margin-bottom:4px;">chore rotation</h1>
+        <p style="font-size:13px;color:var(--text-mid);margin-bottom:20px;">these rotate daily between kids automatically</p>
+        ${state.setupRot.map((r, i) => `
+          <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px;">
+            <span style="flex:1;font-size:13px;padding:8px 0;border-bottom:1px solid var(--border-light);">${escapeHtml(r.label)}</span>
+            <button onclick="removeSetupRot(${i})" style="background:none;border:none;color:var(--text-faint-decor);font-size:16px;cursor:pointer;min-width:32px;min-height:32px;" aria-label="Remove">&times;</button>
+          </div>
+        `).join("")}
+        <input class="input" style="margin-top:8px;font-size:13px;" placeholder="add chore + enter" aria-label="Add rotation chore" onkeydown="if(event.key==='Enter' && this.value.trim()){addSetupRot(this.value); this.value='';}" />
+        <div style="display:flex;gap:10px;margin-top:24px;">
+          <button class="btn-s" style="flex:1;" onclick="setupBack()">back</button>
+          <button class="btn-p" style="flex:2;" onclick="setupNext()">next</button>
+        </div>
+      </div>
+    `;
+  } else if (state.setupStep === 3) {
+    const valid = state.setupPin.length === 4;
+    content = `
+      <div class="dh-fi">
+        <h1 class="heading" style="font-size:28px;margin-bottom:4px;">parent pin</h1>
+        <p style="font-size:13px;color:var(--text-mid);margin-bottom:24px;">4-digit code to protect the parent dashboard</p>
+        <input type="password" inputmode="numeric" maxlength="4" value="${state.setupPin}" placeholder="••••" class="input" style="text-align:center;font-size:28px;letter-spacing:12px;" aria-label="Set 4-digit PIN" oninput="updateSetupPin(this.value)" />
+        <p style="font-size:12px;color:var(--text-soft);text-align:center;margin-top:8px;">${state.setupPin.length}/4 digits</p>
+        ${valid ? `
+          <div class="card dh-fi" style="background:var(--accent-soft);border-color:transparent;margin-top:24px;text-align:center;">
+            <p class="heading" style="font-size:18px;margin-bottom:8px;">ready to go</p>
+            <p style="font-size:13px;color:var(--text-mid);">${state.setupMems.filter(m => m.name.trim()).length} people &middot; ${Object.values(state.setupKidH).flat().length + Object.values(state.setupParentH).flat().length} daily habits</p>
+          </div>
+        ` : ""}
+        <div style="display:flex;gap:10px;margin-top:24px;">
+          <button class="btn-s" style="flex:1;" onclick="setupBack()">back</button>
+          <button class="btn-p" style="flex:2;" ${!valid ? "disabled" : ""} onclick="finishSetup()">start tracking</button>
+        </div>
+      </div>
+    `;
+  }
+
+  root.innerHTML = `<div class="wrap">${stepProgress}${content}</div>`;
+}
+
+// Setup actions
+window.updateSetupMem = (i, field, val) => {
+  state.setupMems[i] = { ...state.setupMems[i], [field]: field === 'name' ? sanitize(val) : val };
+  render();
+};
+window.addSetupMem = () => { state.setupMems.push({ name: "", role: "child" }); render(); };
+window.removeSetupMem = (i) => { if (state.setupMems.length > 1) { state.setupMems.splice(i, 1); render(); } };
+window.setupNext = () => { state.setupStep++; render(); };
+window.setupBack = () => { state.setupStep--; render(); };
+window.removeSetupHabit = (cat, i) => {
+  state.setupKidH[cat].splice(i, 1);
+  if (state.setupKidH[cat].length === 0) delete state.setupKidH[cat];
+  render();
+};
+window.toggleSugCat = (scope, cat) => {
+  const key = scope === 'setup' ? 'setupSugCat' : 'dashSugCat';
+  state[key] = state[key] === cat ? null : cat;
+  render();
+};
+window.addSugHabit = (scope, label) => {
+  const sourceKey = scope === 'setup' ? 'setupKidH' : 'kidH';
+  const h = state[sourceKey];
+  const targetCat = Object.keys(h)[0] || "morning";
+  if (!h[targetCat]) h[targetCat] = [];
+  h[targetCat].push({ id: uid(), label });
+  if (scope !== 'setup') saveMeta();
+  render();
+};
+window.removeSetupRot = (i) => { state.setupRot.splice(i, 1); render(); };
+window.addSetupRot = (val) => { state.setupRot.push({ id: uid(), label: sanitize(val) }); render(); };
+window.updateSetupPin = (val) => { state.setupPin = val.replace(/\D/g, "").slice(0, 4); render(); };
+window.finishSetup = async () => {
+  const cleanMems = state.setupMems.filter(m => m.name.trim()).map(m => ({ ...m, name: sanitize(m.name), id: uid() }));
+  state.members = cleanMems;
+  state.kidH = state.setupKidH;
+  state.parentH = state.setupParentH;
+  state.rot = state.setupRot;
+  // Hash the PIN before storing (BUG-008) — matches JSX behavior
+  state.pin = await hashPin(state.setupPin);
+  state.setupDone = true;
+  saveMeta();
+  render();
+};
+
+// ─── PICKER ─────────────────────────────────────────────────
+function renderPicker() {
+  const body = `
+    <div style="text-align:center;margin-bottom:32px;" class="dh-fi">
+      <h1 class="heading" style="font-size:28px;">daily habits</h1>
+      <p style="font-size:13px;color:var(--text-mid);margin-top:2px;">who's checking in?</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px;" role="list" aria-label="Family members">
+      ${state.members.map((m, i) => {
+        const flat = getFlat(m.name);
+        const done = doneCount(m.name);
+        const total = flat.length;
+        const p = pct(done, total);
+        const streak = getStreak(m.name);
+        const complete = done === total && total > 0;
+        return `
+          <button class="card dh-fi" role="listitem" style="display:flex;align-items:center;gap:14px;cursor:pointer;animation-delay:${i * 0.06}s;border:1px solid ${complete ? 'var(--accent)' : 'var(--border)'};text-align:left;font-family:var(--sans);min-height:72px;" onclick="selectMember('${escapeHtml(m.name).replace(/'/g, "\\'")}')" aria-label="${escapeHtml(m.name)}: ${done} of ${total} done">
+            ${avatarHtml(m.name, i)}
+            <div style="flex:1;">
+              <div style="display:flex;align-items:center;gap:8px;">
+                <span class="heading" style="font-size:18px;">${escapeHtml(m.name)}</span>
+                ${streak > 0 ? `<span style="font-size:12px;color:var(--warm);">&#9733; ${streak}</span>` : ""}
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;margin-top:4px;">
+                <div class="progress-track" style="flex:1;" role="progressbar" aria-valuenow="${p}" aria-valuemin="0" aria-valuemax="100">
+                  <div class="progress-fill" style="width:${p}%;background:${pctColor(p)};"></div>
+                </div>
+                <span style="font-size:12px;color:${pctColor(p)};font-weight:500;min-width:32px;text-align:right;">${p}%</span>
+              </div>
+            </div>
+          </button>
+        `;
+      }).join("")}
+    </div>
+  `;
+  root.innerHTML = `<div class="wrap">${body}</div>`;
+}
+
+window.selectMember = (name) => { state.who = name; state.unlocked = false; state.pinInput = ""; render(); };
+
+// ─── HABIT LIST ─────────────────────────────────────────────
+function renderHabitList() {
+  const flat = getFlat(state.who);
+  const done = doneCount(state.who);
+  const total = flat.length;
+  const p = pct(done, total);
+  const pts = getPoints(state.who);
+  const streak = getStreak(state.who);
+  const memIdx = state.members.findIndex(m => m.name === state.who);
+
+  const grouped = {};
+  flat.forEach(h => {
+    if (!grouped[h.category]) grouped[h.category] = [];
+    grouped[h.category].push(h);
+  });
+
+  const hour = new Date().getHours();
+  const showNudge = hour >= 19 && done < total && total > 0;
+  const view = state.view || "today";
+
+  const tabs = [
+    { id: "today", label: "today" },
+    { id: "stats", label: "stats" },
+    { id: "calendar", label: "calendar" },
+  ];
+
+  const pillStyle = (active) => `padding:7px 0;border-radius:20px;border:1px solid var(--border);background:${active ? 'var(--btn-bg)' : 'var(--card)'};color:${active ? 'var(--btn-text)' : 'var(--text)'};font-family:var(--sans);font-size:12px;font-weight:500;cursor:pointer;min-height:36px;flex:1;text-align:center;`;
+
+  const tabBar = `
+    <div style="display:flex;gap:6px;margin-bottom:20px;" role="tablist" aria-label="View">
+      ${tabs.map(t => `<button role="tab" aria-selected="${view === t.id}" onclick="setKidView('${t.id}')" style="${pillStyle(view === t.id)}">${t.label}</button>`).join("")}
+    </div>
+  `;
+
+  // Today view — the original daily checklist
+  const todayView = `
+    <div class="dh-fi progress-track" style="height:6px;border-radius:3px;margin-bottom:24px;" role="progressbar" aria-valuenow="${p}" aria-valuemin="0" aria-valuemax="100">
+      <div class="progress-fill" style="width:${p}%;height:100%;border-radius:3px;background:${done === total && total > 0 ? 'var(--accent)' : pctColor(p)};"></div>
+    </div>
+
+    ${showNudge ? `
+      <div role="alert" class="card" style="background:var(--warm-soft);border-color:transparent;margin-bottom:16px;text-align:center;">
+        <p style="font-size:13px;color:var(--warm);">${total - done} habit${total - done !== 1 ? "s" : ""} left tonight</p>
+      </div>
+    ` : ""}
+
+    ${state.justCompleted ? `
+      <div role="status" class="card dh-pop" style="background:var(--accent-soft);border-color:transparent;margin-bottom:16px;text-align:center;">
+        <p class="heading" style="font-size:18px;color:var(--accent-dark);">all done today</p>
+        <p style="font-size:12px;color:var(--text-mid);margin-top:2px;">+${BONUS} bonus points</p>
+      </div>
+    ` : ""}
+
+    ${total === 0 ? `
+      <div class="card" style="text-align:center;">
+        <p style="font-size:13px;color:var(--text-mid);">no habits yet. a parent can add some in the dashboard.</p>
+      </div>
+    ` : ""}
+
+    ${Object.entries(grouped).map(([cat, items], ci) => `
+      <div style="margin-bottom:20px;">
+        <p style="font-size:11px;font-weight:600;color:var(--text-soft);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;">${escapeHtml(cat)}</p>
+        <div role="list" aria-label="${escapeHtml(cat)} habits">
+          ${items.map(h => {
+            const checked = isChecked(state.who, h.id);
+            return `
+              <button role="listitem" aria-pressed="${checked}" aria-label="${escapeHtml(h.label)}${checked ? ' — done' : ''}" onclick="toggleHabit('${escapeHtml(h.id).replace(/'/g, "\\'")}')" style="display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 16px;margin-bottom:6px;border-radius:14px;border:1px solid ${checked ? 'rgba(93,107,80,0.3)' : 'var(--border)'};background:${checked ? 'var(--accent-soft)' : 'var(--card)'};cursor:pointer;font-family:var(--sans);transition:all 0.2s;min-height:48px;">
+                <div style="width:22px;height:22px;border-radius:50%;border:2px solid ${checked ? 'var(--accent)' : 'var(--border)'};display:flex;align-items:center;justify-content:center;transition:all 0.2s;flex-shrink:0;">
+                  ${checked ? `<svg class="dh-check" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6l3 3 5-5" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>` : ""}
+                </div>
+                <span style="font-size:14px;color:${checked ? 'var(--text-mid)' : 'var(--text)'};text-decoration:${checked ? 'line-through' : 'none'};text-decoration-color:var(--text-faint-decor);flex:1;">${escapeHtml(h.label)}</span>
+              </button>
+            `;
+          }).join("")}
+        </div>
+      </div>
+    `).join("")}
+  `;
+
+  const statsView = `<div class="dh-fi">${statsPanelHtml(state.who)}</div>`;
+  const calendarView = `
+    <div class="dh-fi">
+      ${calendarHtml(state.who)}
+      <p style="font-size:11px;color:var(--text-mid);text-align:center;margin-top:14px;">tap any day to see what you checked</p>
+    </div>
+  `;
+
+  const viewContent =
+    view === "stats" ? statsView
+    : view === "calendar" ? calendarView
+    : todayView;
+
+  const detailSheet = state.selectedDate
+    ? dayDetailSheetHtml(state.who, state.selectedDate, false) // kid view: read-only
+    : "";
+
+  const body = `
+    <div class="dh-fi" style="display:flex;align-items:center;gap:14px;margin-bottom:20px;">
+      <button onclick="goBack()" style="background:none;border:none;font-size:22px;cursor:pointer;color:var(--text-mid);padding:4px;min-width:40px;min-height:40px;" aria-label="Back">&larr;</button>
+      ${avatarHtml(state.who, memIdx, 40)}
+      <div style="flex:1;">
+        <h1 class="heading" style="font-size:22px;">${escapeHtml(state.who)}</h1>
+        <div style="display:flex;gap:12px;margin-top:2px;flex-wrap:wrap;">
+          <span style="font-size:12px;color:var(--text-mid);">${done}/${total}</span>
+          ${streak > 0 ? `<span style="font-size:12px;color:var(--warm);">&#9733; ${streak} day streak</span>` : ""}
+          <span style="font-size:12px;color:var(--accent);">&#10022; ${pts} pts</span>
+        </div>
+      </div>
+    </div>
+    ${tabBar}
+    ${viewContent}
+  `;
+
+  root.innerHTML = `<div class="wrap">${body}</div>${detailSheet}`;
+}
+
+window.toggleHabit = (id) => { toggle(state.who, id); };
+window.goBack = () => { state.who = null; state.unlocked = false; state.pinInput = ""; state.tab = "today"; state.view = "today"; state.selectedDate = null; state.histKid = null; render(); };
+
+// ─── DASHBOARD ──────────────────────────────────────────────
+function renderDashboard() {
+  if (!state.unlocked) {
+    root.innerHTML = `
+      <div class="wrap" style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:80vh;">
+        <div class="dh-fi" style="text-align:center;width:100%;max-width:280px;">
+          <h2 class="heading" style="font-size:22px;margin-bottom:4px;">parent dashboard</h2>
+          <p style="font-size:13px;color:var(--text-mid);margin-bottom:24px;">enter your 4-digit pin</p>
+          <input type="password" inputmode="numeric" maxlength="4" value="${state.pinInput}" placeholder="••••" class="input" style="text-align:center;font-size:28px;letter-spacing:12px;" aria-label="Enter PIN" oninput="checkPin(this.value)" />
+          ${state.pinInput.length === 4 && state.pinInput !== state.pin ? `<p style="font-size:12px;color:var(--danger);margin-top:8px;">wrong pin</p>` : ""}
+          <button class="btn-s" style="margin-top:20px;" onclick="goBack()">back</button>
+        </div>
+      </div>
+    `;
+    setTimeout(() => { const inp = root.querySelector("input"); if (inp) inp.focus(); }, 50);
+    return;
+  }
+
+  const tabs = ["today", "history", "points", "edit"];
+  let tabContent = "";
+
+  if (state.tab === "today") {
+    tabContent = state.members.map((m, i) => {
+      const flat = getFlat(m.name);
+      const done = doneCount(m.name);
+      const total = flat.length;
+      const p = pct(done, total);
+      return `
+        <div class="card" style="margin-bottom:10px;">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+            ${avatarHtml(m.name, i, 32)}
+            <span class="heading" style="font-size:16px;flex:1;">${escapeHtml(m.name)}</span>
+            <span style="font-size:14px;font-weight:600;color:${pctColor(p)};">${p}%</span>
+          </div>
+          <div style="height:4px;border-radius:2px;background:var(--border);">
+            <div class="progress-fill" style="width:${p}%;border-radius:2px;background:${pctColor(p)};"></div>
+          </div>
+          <p style="font-size:12px;color:var(--text-mid);margin-top:6px;">${done} of ${total} complete</p>
+        </div>
+      `;
+    }).join("");
+  } else if (state.tab === "history") {
+    const kids = state.members.filter(m => m.role !== "parent");
+    if (kids.length === 0) {
+      tabContent = `<p style="font-size:13px;color:var(--text-soft);text-align:center;padding:20px;">no kids configured yet</p>`;
+    } else {
+      const activeKid = state.histKid || kids[0].name;
+      const kidTabs = kids.map(m => {
+        const mi = state.members.indexOf(m);
+        const active = activeKid === m.name;
+        return `<button role="tab" aria-selected="${active}" onclick="setHistKid('${escapeHtml(m.name).replace(/'/g, "\\'")}')" style="padding:5px 12px;border-radius:20px;border:1px solid var(--border);background:${active ? 'var(--btn-bg)' : 'var(--card)'};color:${active ? 'var(--btn-text)' : 'var(--text)'};font-family:var(--sans);font-size:11px;font-weight:500;cursor:pointer;min-height:36px;display:flex;align-items:center;gap:6px;">${avatarHtml(m.name, mi, 20)}${escapeHtml(m.name)}</button>`;
+      }).join("");
+      tabContent = `
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px;" role="tablist" aria-label="Select kid">
+          ${kidTabs}
+        </div>
+        ${statsPanelHtml(activeKid)}
+        <div style="margin-top:14px;">
+          ${calendarHtml(activeKid)}
+        </div>
+        <p style="font-size:11px;color:var(--text-mid);text-align:center;margin-top:12px;">
+          tap any day to see detail or back-fill missed habits
+        </p>
+      `;
+    }
+  } else if (state.tab === "points") {
+    tabContent = `
+      ${state.members.map((m, i) => `
+        <div class="card" style="margin-bottom:10px;display:flex;align-items:center;gap:12px;">
+          ${avatarHtml(m.name, i, 36)}
+          <div style="flex:1;">
+            <span class="heading" style="font-size:16px;">${escapeHtml(m.name)}</span>
+            <div style="display:flex;gap:12px;margin-top:2px;">
+              <span style="font-size:12px;color:var(--accent);">&#10022; ${getPoints(m.name)} pts</span>
+              <span style="font-size:12px;color:var(--warm);">&#9733; ${getStreak(m.name)} streak</span>
+            </div>
+          </div>
+        </div>
+      `).join("")}
+      <div class="card" style="margin-top:16px;background:var(--warm-soft);border-color:transparent;">
+        <p class="heading" style="font-size:16px;margin-bottom:8px;">reward ideas</p>
+        <p style="font-size:13px;color:var(--text-mid);line-height:1.8;">
+          50 pts — pick dinner<br>100 pts — movie night choice<br>200 pts — small treat / outing<br>500 pts — big reward
+        </p>
+      </div>
+    `;
+  } else if (state.tab === "edit") {
+    tabContent = `
+      <p class="label" style="margin-bottom:12px;">KID HABITS</p>
+      ${Object.entries(state.kidH).map(([cat, items]) => `
+        <div style="margin-bottom:16px;">
+          <p style="font-size:11px;font-weight:600;color:var(--text-soft);letter-spacing:1px;text-transform:uppercase;margin-bottom:6px;">${escapeHtml(cat)}</p>
+          ${items.map((item, i) => `
+            <div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--border-light);">
+              <span style="flex:1;font-size:13px;">${escapeHtml(item.label)}</span>
+              <button onclick="removeKidHabit('${escapeHtml(cat).replace(/'/g, "\\'")}', ${i})" style="background:none;border:none;color:var(--text-faint-decor);font-size:16px;cursor:pointer;min-width:32px;min-height:32px;" aria-label="Remove">&times;</button>
+            </div>
+          `).join("")}
+          <input class="input" style="margin-top:6px;font-size:12px;" placeholder="add to ${escapeHtml(cat)}..." aria-label="Add habit" onkeydown="if(event.key==='Enter' && this.value.trim()){addKidHabit('${escapeHtml(cat).replace(/'/g, "\\'")}', this.value); this.value='';}" />
+        </div>
+      `).join("")}
+
+      <div class="card" style="background:var(--accent-soft);border-color:transparent;margin:20px 0;">
+        <p class="heading" style="font-size:16px;margin-bottom:10px;">add from library</p>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;${state.dashSugCat ? 'margin-bottom:12px;' : ''}" role="tablist">
+          ${Object.keys(SUGGESTIONS).map(cat => `
+            <button class="pill ${state.dashSugCat === cat ? 'on' : ''}" role="tab" aria-selected="${state.dashSugCat === cat}" style="font-size:10px;padding:4px 10px;" onclick="toggleSugCat('dash', '${escapeHtml(cat).replace(/'/g, "\\'")}')">${escapeHtml(cat)}</button>
+          `).join("")}
+        </div>
+        ${state.dashSugCat ? SUGGESTIONS[state.dashSugCat].map(h => {
+          const added = Object.values(state.kidH).flat().some(x => x.label === h);
+          return `<button ${added ? "disabled" : ""} onclick="addSugHabit('dash', '${escapeHtml(h).replace(/'/g, "\\'")}')" style="display:block;width:100%;text-align:left;padding:6px 10px;margin-top:3px;border-radius:8px;border:none;background:${added ? 'transparent' : 'var(--card)'};color:${added ? 'var(--text-faint-decor)' : 'var(--text)'};font-size:12px;cursor:${added ? 'default' : 'pointer'};font-family:var(--sans);opacity:${added ? 0.5 : 1};min-height:36px;">${escapeHtml(h)}${added ? ' — added' : ''}</button>`;
+        }).join("") : ""}
+      </div>
+
+      <p class="label" style="margin-top:20px;margin-bottom:8px;">CHORE ROTATION</p>
+      ${state.rot.map((r, i) => `
+        <div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--border-light);">
+          <span style="flex:1;font-size:13px;">${escapeHtml(r.label)}</span>
+          <button onclick="removeRot(${i})" style="background:none;border:none;color:var(--text-faint-decor);font-size:16px;cursor:pointer;min-width:32px;min-height:32px;" aria-label="Remove">&times;</button>
+        </div>
+      `).join("")}
+      <input class="input" style="margin-top:6px;font-size:12px;" placeholder="add rotation chore + enter" aria-label="Add rotation" onkeydown="if(event.key==='Enter' && this.value.trim()){addRot(this.value); this.value='';}" />
+
+      <p class="label" style="margin-top:28px;margin-bottom:8px;">FAMILY CODE</p>
+      <div class="card" style="background:var(--accent-soft);border-color:transparent;margin-bottom:10px;text-align:center;">
+        <p style="font-size:11px;color:var(--text-mid);letter-spacing:1px;text-transform:uppercase;margin-bottom:6px;">share this with family members</p>
+        <p class="heading" style="font-size:32px;letter-spacing:8px;color:var(--accent-dark);">${escapeHtml(FAMILY_ID || '')}</p>
+        <p style="font-size:11px;color:var(--text-soft);margin-top:6px;">${state.members.length} ${state.members.length === 1 ? 'person' : 'people'} in this family</p>
+      </div>
+      <button class="btn-s" style="margin-bottom:8px;" onclick="copyFamilyCode()">copy family code</button>
+      <button class="btn-s" style="margin-bottom:16px;color:var(--text-mid);" onclick="leaveFamily()">leave family on this device</button>
+
+      <button class="btn-s" style="margin-top:12px;color:var(--danger);border-color:var(--danger-decor);" onclick="resetAll()">reset everything (all devices)</button>
+    `;
+  }
+
+  const body = `
+    <div class="dh-fi" style="display:flex;align-items:center;gap:12px;margin-bottom:20px;">
+      <button onclick="goBack()" style="background:none;border:none;font-size:22px;cursor:pointer;color:var(--text-mid);padding:4px;min-width:40px;min-height:40px;" aria-label="Back">&larr;</button>
+      <h1 class="heading" style="font-size:22px;">dashboard</h1>
+    </div>
+    <div style="display:flex;gap:6px;margin-bottom:20px;" role="tablist">
+      ${tabs.map(t => `<button class="pill ${state.tab === t ? 'on' : ''}" role="tab" aria-selected="${state.tab === t}" style="flex:1;text-align:center;font-size:12px;" onclick="setTab('${t}')">${t}</button>`).join("")}
+    </div>
+    <div class="dh-fi">${tabContent}</div>
+  `;
+
+  // Attach the day-detail sheet if we're on the history tab and a day is selected
+  const kids = state.members.filter(m => m.role !== "parent");
+  const activeKid = state.histKid || (kids[0] && kids[0].name);
+  const detailSheet = (state.tab === "history" && state.selectedDate && activeKid)
+    ? dayDetailSheetHtml(activeKid, state.selectedDate, true) // parent view: editable
+    : "";
+
+  root.innerHTML = `<div class="wrap">${body}</div>${detailSheet}`;
+}
+
+window.checkPin = async (val) => {
+  state.pinInput = val.replace(/\D/g, "").slice(0, 4);
+  if (state.pinInput.length === 4) {
+    // Hash the input and compare to the stored hash (BUG-008)
+    const inputHash = await hashPin(state.pinInput);
+    if (inputHash === state.pin) {
+      state.unlocked = true;
+    }
+  }
+  render();
+};
+window.setTab = (t) => { state.tab = t; state.selectedDate = null; render(); };
+window.removeKidHabit = (cat, i) => {
+  state.kidH[cat].splice(i, 1);
+  if (state.kidH[cat].length === 0) delete state.kidH[cat];
+  saveMeta();
+  render();
+};
+window.addKidHabit = (cat, val) => {
+  if (!state.kidH[cat]) state.kidH[cat] = [];
+  state.kidH[cat].push({ id: uid(), label: sanitize(val) });
+  saveMeta();
+  render();
+};
+window.removeRot = (i) => { state.rot.splice(i, 1); saveMeta(); render(); };
+window.addRot = (val) => { state.rot.push({ id: uid(), label: sanitize(val) }); saveMeta(); render(); };
+window.copyFamilyCode = async () => {
+  if (!FAMILY_ID) return;
+  try {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(FAMILY_ID);
+      alert(`Copied! Family code: ${FAMILY_ID}\n\nShare this with family members so they can join on their devices.`);
+    } else {
+      // Fallback for older browsers / non-HTTPS contexts
+      alert(`Family code: ${FAMILY_ID}\n\nShare this with family members so they can join on their devices.\n\n(Your browser doesn't support auto-copy — write this down.)`);
+    }
+  } catch (e) {
+    alert(`Family code: ${FAMILY_ID}\n\nShare this with family members so they can join on their devices.`);
+  }
+};
+
+window.resetAll = () => {
+  if (!confirm("This will erase all family data across every device. This cannot be undone. Are you sure?")) return;
+  if (!famRef) return;
+  // Capture the ref so a concurrent family-switch can't redirect this operation
+  const refToRemove = famRef;
+  const metaListenerToDetach = metaListener;
+  const checksListenerToDetach = checksListener;
+  // 10s timeout so we don't hang forever on a broken connection
+  const timeout = new Promise((_, rej) =>
+    setTimeout(() => rej(new Error("Reset timed out — check your connection")), 10000)
+  );
+  Promise.race([refToRemove.remove(), timeout]).then(() => {
+    clearStoredFamilyCode();
+    FAMILY_ID = null;
+    try {
+      if (metaListenerToDetach) refToRemove.child("meta").off("value", metaListenerToDetach);
+      if (checksListenerToDetach) refToRemove.child("checks").off("value", checksListenerToDetach);
+    } catch {}
+    famRef = null;
+    metaListener = null;
+    checksListener = null;
+    clearTimeout(metaTimer); // Cancel any pending debounced saves against the old ref
+    // Reset all local state
+    state.members = [];
+    state.kidH = DEFAULT_KID;
+    state.parentH = DEFAULT_PARENT;
+    state.rot = [{ id: "r1", label: "dishes — load or unload" }, { id: "r2", label: "room reset — common area" }];
+    state.checks = {};
+    state.setupDone = false;
+    state.pin = "";
+    state.who = null;
+    state.unlocked = false;
+    state.setupStep = 0;
+    state.setupMems = [{ name: "", role: "child" }];
+    state.setupKidH = null;
+    state.setupParentH = null;
+    state.setupRot = null;
+    state.setupPin = "";
+    state.codeGateMode = null;
+    state.joinCodeInput = "";
+    state.joinError = "";
+    render();
+  }).catch(e => {
+    showToast("Reset failed: " + e.message, true);
+  });
+};
+
+// ─── INITIAL RENDER ─────────────────────────────────────────
+// If we have a stored family code, connect immediately (which will trigger render
+// once data loads). Otherwise render now to show the code gate.
+if (FAMILY_ID) {
+  connectToFamily(FAMILY_ID);
+} else {
+  render();
+}
+
+// ─── GLOBAL ERROR HANDLER ───────────────────────────────────
+window.addEventListener("error", (e) => {
+  console.error("Global error:", e.error);
+  state.error = e.error?.message || "Unknown error";
+  render();
+});
+
+// Promise rejections — the most common async error path. Without this,
+// unhandled .catch-missing Firebase calls fail completely silently.
+window.addEventListener("unhandledrejection", (e) => {
+  console.error("Unhandled promise rejection:", e.reason);
+  showToast("Something went wrong. Your last change may not have saved — try again.", true);
+});
+
+/**
+ * Toast — non-blocking user notification. Used to surface write failures
+ * without interrupting the user's flow. Auto-dismisses after 4 seconds.
+ */
+let toastTimer = null;
+function showToast(message, isError = false) {
+  try {
+    clearTimeout(toastTimer);
+    let el = document.getElementById("dh-toast");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "dh-toast";
+      el.setAttribute("role", "status");
+      el.setAttribute("aria-live", "polite");
+      el.style.cssText = "position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:10000;padding:12px 20px;border-radius:14px;font-family:var(--sans);font-size:13px;max-width:90%;box-shadow:0 4px 12px rgba(0,0,0,0.15);transition:opacity 0.2s;";
+      document.body.appendChild(el);
+    }
+    el.style.background = isError ? "var(--danger-soft)" : "var(--accent-soft)";
+    el.style.color = isError ? "var(--danger)" : "var(--accent-dark)";
+    el.style.border = `1px solid ${isError ? "var(--danger-decor)" : "var(--accent-decor)"}`;
+    el.textContent = message;
+    el.style.opacity = "1";
+    toastTimer = setTimeout(() => {
+      if (el) el.style.opacity = "0";
+      setTimeout(() => { if (el && el.parentNode) el.parentNode.removeChild(el); }, 250);
+    }, 4000);
+  } catch (e) { console.error("Toast failed:", e); }
+}
+
+</script>
+</body>
+</html>
